@@ -15,8 +15,8 @@ class ServiceIntegration(unittest.TestCase):
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
                 req=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-                prompt=json.loads(req["messages"][-1]["content"])
-                obj={"cause":"wrong operator"} if "sample" not in prompt else {"target.py":"def bitcount(n):\n    return n.bit_count()\n"}
+                prompt=req["messages"][-1]["content"]
+                obj={"cause":"wrong operator"} if "Diagnosis:" not in prompt else {"target.py":"def bitcount(n):\n    return n.bit_count()\n"}
                 raw=json.dumps({"choices":[{"message":{"content":json.dumps(obj)}}]}).encode()
                 self.send_response(200); self.send_header("Content-Type","application/json"); self.send_header("Content-Length",str(len(raw))); self.end_headers(); self.wfile.write(raw)
             def log_message(self,*args): pass
@@ -44,3 +44,4 @@ class ServiceIntegration(unittest.TestCase):
             server.shutdown(); server.server_close()
             if previous is None: os.environ.pop("MODEL_URL",None)
             else: os.environ["MODEL_URL"]=previous
+

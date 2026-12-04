@@ -1,0 +1,39 @@
+{
+  "scope": "controlled two-case candidate-ID sampling, not free-form model repair",
+  "rows": [
+    {
+      "case": "bitcount",
+      "choices": [
+        {
+          "id": "subtract",
+          "tokens": 537,
+          "seconds": 4.079393000109121
+        },
+        {
+          "id": "subtract",
+          "tokens": 545,
+          "seconds": 3.853635299950838
+        }
+      ],
+      "pipeline_seconds": 4.081459800014272,
+      "source_sha256": "585fc5e7140a87d698574ad74acfd4cf5de4e03e460dea7e87725e2694b60b8c"
+    },
+    {
+      "case": "gcd",
+      "choices": [
+        {
+          "id": "swap",
+          "tokens": 587,
+          "seconds": 3.741927199997008
+        },
+        {
+          "id": "swap",
+          "tokens": 594,
+          "seconds": 3.4247504000086337
+        }
+      ],
+      "pipeline_seconds": 3.743041700217873,
+      "source_sha256": "d68e155c2af40d787f617f03c596005edabee3d9e33626b9185d83650895636f"
+    }
+  ]
+}

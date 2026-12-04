@@ -29,6 +29,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_container.py -v
         env:
           REPAIR_DOCKER_TEST: '1'
+      - run: python benchmark_controlled.py replay
   service:
     runs-on: ubuntu-latest
     services:
@@ -49,3 +50,4 @@ jobs:
       - run: python -m unittest discover -s tests -p test_service.py -v
         env:
           REPAIR_SERVICE_TEST: '1'
+

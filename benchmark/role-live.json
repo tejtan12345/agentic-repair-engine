@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "case": "bitcount",
+      "model_calls": 3,
+      "baseline_public_failed_or_unavailable": true,
+      "holdout_all_pass": null,
+      "status": "abstain",
+      "patch": null,
+      "diagnosis": {
+        "cause": "The bitcount function does not correctly count the number of 1-bits in the binary encoding of a nonnegative integer."
+      },
+      "trace": [
+        {
+          "rejected": "ValueError"
+        },
+        {
+          "rejected": "ValueError"
+        }
+      ],
+      "seconds": 37.21680809999816
+    },
+    {
+      "case": "gcd",
+      "model_calls": 3,
+      "baseline_public_failed_or_unavailable": true,
+      "holdout_all_pass": null,
+      "status": "abstain",
+      "patch": null,
+      "diagnosis": {
+        "cause": "The gcd function does not correctly handle the case where b is 0."
+      },
+      "trace": [
+        {
+          "rejected": "ValueError"
+        },
+        {
+          "rejected": "ValueError"
+        }
+      ],
+      "seconds": 6.2987933999393135
+    }
+  ],
+  "scope": "QuixBugs subset; Docker required for correctness",
+  "median_pipeline_seconds": 21.757800749968737
+}
