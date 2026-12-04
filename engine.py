@@ -94,6 +94,7 @@ def container_test(files, test_source, image="python:3.12-slim"):
     """Fail closed. Fixed test command; trusted image and tests required. No host execution."""
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
+        root.chmod(0o755)
         for name, body in files.items():
             p=(root/name).resolve()
             if not p.is_relative_to(root) or p==root: raise ValueError("invalid path")
@@ -107,4 +108,5 @@ def container_test(files, test_source, image="python:3.12-slim"):
             try: subprocess.run(["docker","rm","-f",name],timeout=10,capture_output=True)
             except (OSError,subprocess.TimeoutExpired): pass
             return False
+
 
