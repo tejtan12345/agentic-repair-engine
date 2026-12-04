@@ -45,9 +45,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install 'fastapi>=0.115,<1' 'celery[redis]>=5.4,<6' 'streamlit>=1.40,<2' requests httpx
+      - run: python -m pip install 'fastapi==0.115.12' 'celery[redis]==5.5.3' 'streamlit==1.68.0' requests 'httpx==0.28.1'
       - run: docker pull python:3.12-slim
       - run: python -m unittest discover -s tests -p test_service.py -v
         env:
           REPAIR_SERVICE_TEST: '1'
+
 

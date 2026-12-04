@@ -69,11 +69,12 @@ Use tokenizer.json and onnx/model.onnx from all-MiniLM-L6-v2 revision 1110a243fd
 ## What is implemented vs pending
 
 - Implemented and tested: BM25, deterministic filtering, multi-file representation and selection, abstention, concurrent model requests (model server may serialize), actual MiniLM/FAISS hybrid retrieval, Docker independent oracle integration on GitHub Actions.
-- Implemented: Celery/Redis and Streamlit, CI and manually dispatched draft PR opener. Service integration coverage uses a simulated model endpoint; deployment and live model service operation remain unverified. Draft automation requires an existing operator-reviewed repair branch and repository permission to create PRs. No automatic commits or merges.
+- Implemented: Celery/Redis and Streamlit, CI and manually dispatched draft PR opener. Service integration coverage uses a simulated model endpoint; deployment and live model service operation remain unverified. Draft automation requires an existing operator-reviewed repair branch and repository permission to create PRs. Use python prepare_review.py RESULT.json --repo PATH --branch repair/NAME --base EXPECTED_SHA to prepare a clean local branch; inspect the diff, commit and push manually, then dispatch the draft workflow. No automatic commits or merges.
 - Pending: live model patches verified in an isolated environment, repository-scale live repair and coverage, independent adversarial test generation/validation beyond fixed reference oracles, official SWE-bench resolution, service deployment, end-to-end draft PR execution, broader security review, cost/token reporting.
 
 ## Attribution
 
 Original benchmark: https://github.com/tejtan12345/agentic-python-repair-lab at commit 4da932fe7e207f4a2ebfe14d1f2df6cdcf573860; the V2 branch documents a three-stage unmeasured selection experiment. Original measurements are archival, not new results. QuixBugs fixtures are from https://github.com/jkoppel/QuixBugs, pinned 4257f44b0ff1181dedaedee6a447e133219fcebf. The fixture data retains its original MIT notice in benchmark/QUIXBUGS_LICENSE.txt; the archived baseline results are attributed to the original project. New code is MIT licensed.
+
 
 
