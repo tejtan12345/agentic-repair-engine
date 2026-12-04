@@ -1,0 +1,9 @@
+--- a/target.py
++++ b/target.py
+@@ -1,5 +1,5 @@
+ def gcd(a, b):
+     if b == 0:
+         return a
+     else:
+-        return gcd(a % b, b)
++        return gcd(b, a % b)
