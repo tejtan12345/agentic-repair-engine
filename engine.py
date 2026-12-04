@@ -67,7 +67,7 @@ def validate(files, patch):
     for path, replacement in patch.items():
         if path not in files or not path.endswith(".py") or not isinstance(replacement,str) or len(replacement)>50000:
             raise ValueError("unapproved path or content")
-        if path.startswith(("tests/","test/","test_")) or Path(path).name.startswith("test_") or ".." in Path(path).parts or Path(path).is_absolute() or path in ("_repair_verify.py","conftest.py"):
+        if any(part in ("tests","test",".github") for part in Path(path).parts) or Path(path).name.startswith("test_") or Path(path).name.endswith("_test.py") or ".." in Path(path).parts or Path(path).is_absolute() or path in ("_repair_verify.py","conftest.py"):
             raise ValueError("protected path")
         ast.parse(replacement)
         result[path] = replacement
@@ -93,6 +93,7 @@ def repair(files, issue, verify, router, samples=3, embed=None):
     passed=[]
     for patch in patches:
         try:
+            if not isinstance(patch,dict) or not set(patch)<=set(evidence): raise ValueError("outside localized evidence")
             updated=validate(files,patch)
             public, adversarial=verify(updated)
             trace.append({"public":bool(public),"adversarial":bool(adversarial),"proposal":patch})
@@ -121,6 +122,7 @@ def container_test(files, test_source, image="python:3.12-slim"):
             try: subprocess.run(["docker","rm","-f",name],timeout=10,capture_output=True)
             except (OSError,subprocess.TimeoutExpired): pass
             return False
+
 
 
 

@@ -1,0 +1,53 @@
+"""Trusted operator repository CLI: independent reference and baseline gates, no implicit Git writes."""
+import argparse
+import json
+import shutil
+import subprocess
+from pathlib import Path
+from engine import Router, repair, container_test
+from embeddings import onnx_embedder
+
+def snapshot(path):
+    root=Path(path).resolve()
+    commit=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()
+    status=subprocess.check_output(["git","-C",str(root),"status","--porcelain"],text=True)
+    if status.strip(): raise ValueError("working tree must be clean")
+    names=subprocess.check_output(["git","-C",str(root),"ls-files","-z","*.py"]).decode().split("\0")
+    files={}
+    for name in filter(None,names):
+        raw=root/name
+        if raw.is_symlink() or not raw.resolve().is_relative_to(root): raise ValueError("unsafe tracked source")
+        files[name]=raw.read_text(encoding="utf-8")
+    return commit,files
+
+def run(files,reference,issue,public,adversarial,router,runner=container_test,embed=None,samples=3):
+    # The independent trusted reference is read only by the test runner, never the model.
+    checks={"reference_public":runner(reference,public),"reference_adversarial":runner(reference,adversarial),
+            "buggy_public":runner(files,public),"buggy_adversarial":runner(files,adversarial)}
+    if not checks["reference_public"] or not checks["reference_adversarial"] or checks["buggy_public"] or checks["buggy_adversarial"]:
+        return {"status":"abstain","reason":"independent_oracle_or_reproduction_gate","baseline":checks}
+    def verify(candidate): return runner(candidate,public),runner(candidate,adversarial)
+    result=repair(files,issue,verify,router,samples,embed)
+    return {**result,"baseline":checks}
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--repo",required=True); p.add_argument("--reference",required=True)
+    p.add_argument("--issue",required=True,help="Text file containing issue")
+    p.add_argument("--public",required=True,help="Operator-authored public regression script")
+    p.add_argument("--adversarial",required=True,help="Independent regression script")
+    p.add_argument("--output",required=True); p.add_argument("--samples",type=int,default=3)
+    p.add_argument("--embeddings"); p.add_argument("--image",default="python:3.12-slim")
+    args=p.parse_args()
+    if not shutil.which("docker"): raise SystemExit("Docker required; refusing to execute on host")
+    commit,files=snapshot(args.repo); reference_commit,reference=snapshot(args.reference)
+    # Reference comes from independently reviewed implementation, never model output.
+    public=Path(args.public).read_text(encoding="utf-8")
+    adversarial=Path(args.adversarial).read_text(encoding="utf-8")
+    if public==adversarial: raise SystemExit("Independent test must differ from public test")
+    router=Router()
+    result=run(files,reference,Path(args.issue).read_text(encoding="utf-8"),public,adversarial,router,
+               runner=lambda f,t:container_test(f,t,args.image),embed=onnx_embedder(args.embeddings) if args.embeddings else None,samples=args.samples)
+    result.update({"base_commit":commit,"reference_commit":reference_commit,"model_calls":router.calls})
+    Path(args.output).write_text(json.dumps(result,indent=2),encoding="utf-8")
+if __name__=="__main__": main()

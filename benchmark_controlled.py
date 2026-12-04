@@ -1,4 +1,4 @@
-"""Controlled fallback experiment: sample IDs from explicit safe AST edits, then replay in Docker."""
+"""Controlled fallback experiment: sample IDs from explicit syntax-checked source edits, then replay in Docker."""
 import argparse
 import ast
 import hashlib
@@ -81,3 +81,4 @@ if __name__=="__main__":
     p.add_argument("--path",default="benchmark/controlled-live.json")
     args=p.parse_args()
     (generate if args.mode=="generate" else replay)(args.path)
+

@@ -1,0 +1,11 @@
+{
+  "provenance": {
+    "workflow_run": "https://github.com/tejtan12345/agentic-repair-engine/actions/runs/47395322061/job/145259204127",
+    "commit": "57cf0b850c36e0887b42aaa541f57b2fe82c4aeb",
+    "source": "CONTROLLED_REPLAY_RESULTS line from isolated job log; actual Docker execution"
+  },
+  "rows": [
+    {"case":"bitcount","baseline_public_failed":true,"checked":[{"id":"subtract","public":false,"adversarial":false}],"selected":null,"heldout_passed":null,"heldout_total":7},
+    {"case":"gcd","baseline_public_failed":true,"checked":[{"id":"swap","public":true,"adversarial":true}],"selected":"swap","heldout_passed":4,"heldout_total":4}
+  ]
+}

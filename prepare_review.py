@@ -16,6 +16,7 @@ def prepare(root,result,branch,expected_base):
     root=Path(root).resolve()
     if not re.fullmatch(r"repair/[A-Za-z0-9._-]+",branch): raise ValueError("invalid branch")
     if result.get("status")!="verified" or not result.get("patch"): raise ValueError("unverified result")
+    if result.get("base_commit",expected_base)!=expected_base: raise ValueError("result base mismatch")
     if git(root,"status","--porcelain") or git(root,"rev-parse","HEAD")!=expected_base:
         raise ValueError("dirty checkout or unexpected base")
     tracked=set(git(root,"ls-files").splitlines())
@@ -38,4 +39,5 @@ def main():
     args=p.parse_args()
     prepare(args.repo,json.loads(Path(args.result).read_text()),args.branch,args.base)
 if __name__=="__main__": main()
+
 

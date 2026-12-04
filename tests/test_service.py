@@ -3,6 +3,7 @@ import os
 import threading
 import time
 import unittest
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 @unittest.skipUnless(os.getenv("REPAIR_SERVICE_TEST")=="1", "Service integration is opt-in")
@@ -39,9 +40,10 @@ class ServiceIntegration(unittest.TestCase):
                 self.assertEqual(result["state"],"SUCCESS")
                 self.assertEqual(result["result"]["status"],"verified")
                 self.assertEqual(result["result"]["patch"]["target.py"],"def bitcount(n):\n    return n.bit_count()\n")
-            self.assertFalse(AppTest.from_file("app.py").run().exception)
+            self.assertFalse(AppTest.from_file(str(Path(__file__).resolve().parent.parent/"app.py")).run().exception)
         finally:
             server.shutdown(); server.server_close()
             if previous is None: os.environ.pop("MODEL_URL",None)
             else: os.environ["MODEL_URL"]=previous
+
 
