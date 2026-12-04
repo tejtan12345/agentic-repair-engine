@@ -32,7 +32,7 @@ uvicorn service:app --host 127.0.0.1
 streamlit run app.py
 ```
 
-Use an OpenAI-compatible local server; set MODEL_URL (default http://127.0.0.1:8080/v1), MODEL_NAME, DIAGNOSIS_MODEL and PATCH_MODEL, and MODEL_KEY if required. Embedding retrieval is optional: pass sentence_embedder() from embeddings.py to repair. It uses a pinned MiniLM model and FAISS cosine search plus reciprocal-rank fusion. Install dependencies and obtain the model before use.
+Use an OpenAI-compatible local server; set MODEL_URL (default http://127.0.0.1:8080/v1), MODEL_NAME, DIAGNOSIS_MODEL, PATCH_MODEL, DIAGNOSIS_MODEL_URL and PATCH_MODEL_URL, and MODEL_KEY if required. Embedding retrieval is optional: pass sentence_embedder() from embeddings.py to repair. It uses a pinned MiniLM model and FAISS cosine search plus reciprocal-rank fusion. Install dependencies and obtain the model before use. Set EMBEDDINGS_DIR to enable the local ONNX model in the worker.
 
 Run the scoped benchmark from repository root:
 
@@ -49,15 +49,25 @@ Use a trusted Python container image, preferably pin by digest, and a dedicated 
 | Historical ten-agent original | 8 | 6/8 | 43/47 | 43.08s median selection | 80 |
 | New live model, JSON-constrained | 2 | 0 verified; unknown correctness | not run | 17.65s median full pipeline | 6 |
 
-The first live attempt had JSON parse failures; the retry used response_format JSON object. Both cases abstained; all four patches were rejected by validation. The server was Qwen2.5-Coder-1.5B GGUF under llama.cpp. Docker was not installed on the evaluation machine, so candidate correctness and independent oracle execution could not be measured. These are genuine model calls and timing, but not a comparable repair accuracy or latency claim. See benchmark/live.json and benchmark/first-attempt.json for traces. The 4 unit tests passed locally, including a simulated two-file proposal and abstention; they are not live multi-file accuracy evidence.
+The first live attempt had JSON parse failures; the retry used response_format JSON object. Both cases abstained; all four patches were rejected by validation. The server was Qwen2.5-Coder-1.5B GGUF under llama.cpp. Docker was not installed on the evaluation machine, so candidate correctness and independent oracle execution could not be measured. These are genuine model calls and timing, but not a comparable repair accuracy or latency claim. See benchmark/live.json and benchmark/first-attempt.json for traces. A stricter JSON Schema retry also abstained: two diagnosis calls failed JSON parsing, median pipeline 35.99s (benchmark/schema-live.json). The 4 core unit tests passed locally, including simulated two-file proposals and abstention. GitHub Actions subsequently passed both the core tests and the Docker integration test, which executes a deliberately buggy, overfit, and correct handwritten multi-file repair against separately authored tests. It is not live multi-file model accuracy evidence.
 
-The official SWE-bench Lite dataset and evaluation repository were inspected. Full evaluation or a real instance cannot be honestly scored without the Docker harness and dependencies. The QuixBugs two-case scope is an alternative experiment, **not SWE-bench**. Official resources: https://github.com/SWE-bench/SWE-bench and https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite.
+### Real SWE-bench Lite localization-only experiment
+The official dev instance sqlfluff__sqlfluff-1625 was downloaded, with the SQLFluff repository checked out at the dataset base commit 14e1a23a3166b9a645a16de96f694c77a5d4abb7. 151 tracked non-test Python files were indexed. BM25 found the actual changed file at rank 1 in 0.135s; actual MiniLM ONNX + FAISS hybrid found it at rank 2 in 12.428s including embedding and index creation. The issue explicitly mentions rule L031, so this is a favorable lookup; it does not prove semantic retrieval superiority. The gold patch was read only after rankings. There was no patch attempt or official resolved score for this instance. See benchmark/swe-localization.json and swe_localize.py. Official resources: https://github.com/SWE-bench/SWE-bench and https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite.
+
+Reproduce localization using the dataset-server dev row at offset 0 and the pinned checkout:
+
+    git clone https://github.com/sqlfluff/sqlfluff.git
+    git -C sqlfluff checkout 14e1a23a3166b9a645a16de96f694c77a5d4abb7
+    curl "https://datasets-server.huggingface.co/rows?dataset=princeton-nlp%2FSWE-bench_Lite&config=default&split=dev&offset=0&length=1" -o swe-row.json
+    python swe_localize.py --row swe-row.json --repo sqlfluff --embeddings PATH_TO_MINILM
+
+Use tokenizer.json and onnx/model.onnx from all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41, saved as tokenizer.json and model.onnx in PATH_TO_MINILM. The actual run used faiss-cpu 1.16.0, ONNX Runtime 1.32.0, tokenizers 0.23.3 and NumPy 2.5.5.
 
 ## What is implemented vs pending
 
-- Implemented and unit-tested: BM25, deterministic filtering, multi-file representation and selection, abstention, concurrent model requests (model server may serialize).
-- Implemented but not exercised here: optional FAISS/MiniLM, Docker verification, Celery/Redis and Streamlit, CI and manually dispatched draft PR opener. Draft automation requires an existing operator-reviewed repair branch and repository permission to create PRs. No automatic commits or merges.
-- Pending: actual isolated execution, repository-scale live repair and coverage, independent adversarial test generation/validation beyond fixed reference oracles, real SWE-bench, service deployment, end-to-end draft PR execution, broader security review, cost/token reporting.
+- Implemented and tested: BM25, deterministic filtering, multi-file representation and selection, abstention, concurrent model requests (model server may serialize), actual MiniLM/FAISS hybrid retrieval, Docker independent oracle integration on GitHub Actions.
+- Implemented: Celery/Redis and Streamlit, CI and manually dispatched draft PR opener. Service integration coverage uses a simulated model endpoint; deployment and live model service operation remain unverified. Draft automation requires an existing operator-reviewed repair branch and repository permission to create PRs. No automatic commits or merges.
+- Pending: live model patches verified in an isolated environment, repository-scale live repair and coverage, independent adversarial test generation/validation beyond fixed reference oracles, official SWE-bench resolution, service deployment, end-to-end draft PR execution, broader security review, cost/token reporting.
 
 ## Attribution
 

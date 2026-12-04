@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "case": "bitcount",
+      "model_calls": 1,
+      "baseline_public_failed_or_unavailable": true,
+      "holdout_all_pass": null,
+      "status": "abstain",
+      "reason": "JSONDecodeError",
+      "seconds": 35.91437010001391
+    },
+    {
+      "case": "gcd",
+      "model_calls": 1,
+      "baseline_public_failed_or_unavailable": true,
+      "holdout_all_pass": null,
+      "status": "abstain",
+      "reason": "JSONDecodeError",
+      "seconds": 36.05754790012725
+    }
+  ],
+  "scope": "QuixBugs subset; Docker required for correctness",
+  "median_pipeline_seconds": 35.98595900007058
+}

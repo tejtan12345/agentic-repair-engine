@@ -16,7 +16,11 @@ def execute(case):
     f=next(x for x in fixtures if x["name"]==case)
     public=script(case,f["public"]); adversarial=script(case,ORACLES[case])
     def verify(files): return container_test(files,public),container_test(files,adversarial)
-    return repair({"target.py":f["source"]},f"Fix {case}; examples {f['public']}",verify,Router())
+    embed=None
+    if os.getenv("EMBEDDINGS_DIR"):
+        from embeddings import onnx_embedder
+        embed=onnx_embedder(os.environ["EMBEDDINGS_DIR"])
+    return repair({"target.py":f["source"]},f"Fix {case}; examples {f['public']}",verify,Router(),embed=embed)
 class Job(BaseModel):
     case: str
 @app.post("/jobs",status_code=202)
@@ -27,3 +31,4 @@ def submit(job:Job):
 def status(job_id:str):
     task=queue.AsyncResult(job_id)
     return {"state":task.state,"result":task.result if task.successful() else None}
+

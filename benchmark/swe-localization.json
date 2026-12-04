@@ -1,0 +1,47 @@
+{
+  "instance_id": "sqlfluff__sqlfluff-1625",
+  "base_commit": "14e1a23a3166b9a645a16de96f694c77a5d4abb7",
+  "python_files": 151,
+  "gold_changed_files": [
+    "src/sqlfluff/rules/L031.py"
+  ],
+  "rankings": {
+    "bm25": {
+      "files": [
+        "src/sqlfluff/rules/L031.py",
+        "src/sqlfluff/rules/L044.py",
+        "src/sqlfluff/rules/L028.py",
+        "src/sqlfluff/dialects/dialect_ansi.py",
+        "src/sqlfluff/dialects/dialect_tsql.py",
+        "src/sqlfluff/rules/L020.py",
+        "src/sqlfluff/core/rules/config_info.py",
+        "examples/01_basic_api_usage.py",
+        "src/sqlfluff/rules/L003.py",
+        "src/sqlfluff/core/rules/analysis/select_crawler.py"
+      ],
+      "seconds": 0.1352796999271959,
+      "gold_files_found": [
+        "src/sqlfluff/rules/L031.py"
+      ]
+    },
+    "hybrid": {
+      "files": [
+        "src/sqlfluff/rules/L020.py",
+        "src/sqlfluff/rules/L031.py",
+        "src/sqlfluff/rules/L044.py",
+        "src/sqlfluff/rules/L042.py",
+        "src/sqlfluff/rules/L025.py",
+        "src/sqlfluff/rules/L028.py",
+        "src/sqlfluff/rules/L013.py",
+        "src/sqlfluff/rules/L026.py",
+        "src/sqlfluff/dialects/dialect_tsql.py",
+        "src/sqlfluff/rules/L045.py"
+      ],
+      "seconds": 12.428113000001758,
+      "gold_files_found": [
+        "src/sqlfluff/rules/L031.py"
+      ]
+    }
+  },
+  "scope": "localization-only; no repair or official resolution score"
+}

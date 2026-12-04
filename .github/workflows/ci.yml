@@ -29,3 +29,23 @@ jobs:
       - run: python -m unittest discover -s tests -p test_container.py -v
         env:
           REPAIR_DOCKER_TEST: '1'
+  service:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: --health-cmd "redis-cli ping" --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'fastapi>=0.115,<1' 'celery[redis]>=5.4,<6' 'streamlit>=1.40,<2' requests httpx
+      - run: docker pull python:3.12-slim
+      - run: python -m unittest discover -s tests -p test_service.py -v
+        env:
+          REPAIR_SERVICE_TEST: '1'
