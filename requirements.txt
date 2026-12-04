@@ -1,0 +1,8 @@
+fastapi>=0.115,<1
+uvicorn>=0.32,<1
+celery[redis]>=5.4,<6
+streamlit>=1.40,<2
+requests>=2.32,<3
+numpy>=1.26,<3
+faiss-cpu>=1.9,<2
+sentence-transformers>=3,<6

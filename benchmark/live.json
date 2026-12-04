@@ -1,0 +1,53 @@
+{
+  "rows": [
+    {
+      "case": "bitcount",
+      "model_calls": 3,
+      "baseline_public_failed_or_unavailable": true,
+      "holdout_all_pass": null,
+      "status": "abstain",
+      "patch": null,
+      "diagnosis": {
+        "issue": "Repair bitcount function; public examples: [[[127], 7], [[128], 1]]",
+        "files": {
+          "target.py": "\ndef bitcount(n):\n    count = 0\n    while n:\n        n ^= n - 1\n        count += 1\n    return count\n\n\n\"\"\"\nBitcount\nbitcount\n\n\nInput:\n    n: a nonnegative int\n\nOutput:\n    The number of 1-bits in the binary encoding of n\n\nExamples:\n    >>> bitcount(127)\n    7\n    >>> bitcount(128)\n    1\n\"\"\"\n"
+        },
+        "instruction": "Identify likely cause and paths, no patch."
+      },
+      "trace": [
+        {
+          "rejected": "ValueError"
+        },
+        {
+          "rejected": "ValueError"
+        }
+      ],
+      "seconds": 16.17921630013734
+    },
+    {
+      "case": "gcd",
+      "model_calls": 3,
+      "baseline_public_failed_or_unavailable": true,
+      "holdout_all_pass": null,
+      "status": "abstain",
+      "patch": null,
+      "diagnosis": {
+        "issue": "The provided code snippet does not contain a function named `gcd` that takes two nonnegative integers as input and returns their greatest common divisor. The function `gcd` is defined in the `target.py` file, but it is not used in the provided code snippet.",
+        "files": {
+          "target.py": "def gcd(a, b):\n    if b == 0:\n        return a\n    else:\n        return gcd(a % b, b)\n\n\n\"\"\"\nInput:\n    a: A nonnegative int\n    b: A nonnegative int\n\n\nGreatest Common Divisor\n\nPrecondition:\n    isinstance(a, int) and isinstance(b, int)\n\nOutput:\n    The greatest int that divides evenly into a and b\n\nExample:\n    >>> gcd(35, 21)\n    7\n\n\"\"\"\n"
+        }
+      },
+      "trace": [
+        {
+          "rejected": "ValueError"
+        },
+        {
+          "rejected": "ValueError"
+        }
+      ],
+      "seconds": 19.11749540013261
+    }
+  ],
+  "scope": "QuixBugs subset; Docker required for correctness",
+  "median_pipeline_seconds": 17.648355850134976
+}

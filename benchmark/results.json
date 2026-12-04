@@ -1,0 +1,1185 @@
+{
+  "summary": {
+    "test_first": {
+      "cases": 8,
+      "public_adequate": 8,
+      "heldout_correct": 5,
+      "abstentions": 0,
+      "median_selection_seconds": 0.0,
+      "model_calls": 0,
+      "tokens": 0
+    },
+    "single": {
+      "cases": 8,
+      "public_adequate": 6,
+      "heldout_correct": 4,
+      "abstentions": 0,
+      "median_selection_seconds": 5.0835,
+      "model_calls": 8,
+      "tokens": 6567
+    },
+    "team": {
+      "cases": 8,
+      "public_adequate": 8,
+      "heldout_correct": 6,
+      "abstentions": 0,
+      "median_selection_seconds": 43.084,
+      "model_calls": 80,
+      "tokens": 41556
+    }
+  },
+  "runs": [
+    {
+      "case": "bitcount",
+      "public_cases": 2,
+      "heldout_cases": 7,
+      "candidates": 19,
+      "public_passing_candidates": 1,
+      "preparation_seconds": 0.328,
+      "retrieval": {
+        "bm25": [
+          "bitcount.contract",
+          "bitcount.code",
+          "pascal.contract",
+          "pascal.code"
+        ],
+        "faiss": [
+          "bitcount.code",
+          "bitcount.contract",
+          "levenshtein.code",
+          "pascal.code"
+        ],
+        "chroma": [
+          "bitcount.code",
+          "bitcount.contract",
+          "levenshtein.code",
+          "pascal.code"
+        ],
+        "hybrid": [
+          "bitcount.code",
+          "bitcount.contract",
+          "pascal.code",
+          "levenshtein.code"
+        ]
+      },
+      "test_first": {
+        "selected": "P003",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 7,
+        "holdout_total": 7,
+        "seconds": 0,
+        "model_calls": 0,
+        "tokens": 0,
+        "trace": [],
+        "diff": "--- before.py\n+++ after.py\n@@ -2,7 +2,7 @@\n def bitcount(n):\n     count = 0\n     while n:\n-        n ^= n - 1\n+        n &= n - 1\n         count += 1\n     return count\n \n"
+      },
+      "single": {
+        "selected": "P002",
+        "public_adequate": false,
+        "heldout_correct": false,
+        "abstained": false,
+        "public_passed": 0,
+        "holdout_passed": 0,
+        "holdout_total": 7,
+        "seconds": 4.414,
+        "model_calls": 1,
+        "tokens": 719,
+        "trace": [
+          {
+            "agent": "Single-agent baseline",
+            "output": {
+              "id": "P002"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -1,6 +1,6 @@\n \n def bitcount(n):\n-    count = 0\n+    count = 1\n     while n:\n         n ^= n - 1\n         count += 1\n"
+      },
+      "team": {
+        "selected": "P003",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 7,
+        "holdout_total": 7,
+        "seconds": 37.911,
+        "model_calls": 10,
+        "tokens": 4358,
+        "trace": [
+          {
+            "agent": "Issue triage",
+            "output": {
+              "text": "The function `bitcount` incorrectly counts the number of 1-bits in the binary encoding of a nonnegative integer, exceeding the execution budget. The intended behavior is to count the number of 1-bits in the binary encoding of a nonnegative integer, but the function currently counts the number of 1-b"
+            }
+          },
+          {
+            "agent": "Failure investigator",
+            "output": {
+              "text": "The function `bitcount` incorrectly counts the number of 1-bits in the binary encoding of a nonnegative integer, exceeding the execution budget. The intended behavior is to count the number of 1-bits in the binary encoding of a nonnegative integer, but the function currently counts the number of 1-b"
+            }
+          },
+          {
+            "agent": "Code locator",
+            "output": {
+              "text": "bitcount\ndef bitcount(n):\n    count = 0\n    while n:\n        n ^= n - 1\n        count += 1\n    return count"
+            }
+          },
+          {
+            "agent": "Root cause analyst",
+            "output": {
+              "text": "The likely root cause of the budget exceeded error is that the bitcount function is not optimized for large inputs. The while loop in the function is iterating over each bit of the input number, which can be computationally expensive for large numbers. Additionally, the bitwise XOR operation is used"
+            }
+          },
+          {
+            "agent": "Patch proposer",
+            "output": {
+              "id": "P002"
+            }
+          },
+          {
+            "agent": "Alternative proposer",
+            "output": {
+              "id": "P003"
+            }
+          },
+          {
+            "agent": "Test engineer",
+            "output": {
+              "id": "T1"
+            }
+          },
+          {
+            "agent": "Patch risk reviewer",
+            "output": {
+              "text": "The proposed AST mutations for unintended changes, overfitting, and preservation of input/output behavior are as follows:\n\n1. In the function `bitcount`, the line `n ^= n - 1` is modified to `n &= n - 1`. This change preserves the input-output behavior and does not introduce unintended changes.\n\n2. "
+            }
+          },
+          {
+            "agent": "Patch adjudicator",
+            "output": {
+              "id": "P003"
+            }
+          },
+          {
+            "agent": "Release reviewer",
+            "output": {
+              "text": "The selected change modifies the `bitcount` function to use a bitwise AND operation instead of a bitwise XOR operation in the while loop. This change is intended to improve the efficiency of the function by reducing the number of iterations needed to count the number of set bits in an integer. The `"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -2,7 +2,7 @@\n def bitcount(n):\n     count = 0\n     while n:\n-        n ^= n - 1\n+        n &= n - 1\n         count += 1\n     return count\n \n"
+      }
+    },
+    {
+      "case": "gcd",
+      "public_cases": 2,
+      "heldout_cases": 4,
+      "candidates": 19,
+      "public_passing_candidates": 2,
+      "preparation_seconds": 0.051,
+      "retrieval": {
+        "bm25": [
+          "gcd.contract",
+          "gcd.code",
+          "bitcount.contract",
+          "to_base.contract"
+        ],
+        "faiss": [
+          "gcd.contract",
+          "gcd.code",
+          "guide.recursion",
+          "quicksort.code"
+        ],
+        "chroma": [
+          "gcd.contract",
+          "gcd.code",
+          "guide.recursion",
+          "quicksort.code"
+        ],
+        "hybrid": [
+          "gcd.contract",
+          "gcd.code",
+          "bitcount.contract",
+          "guide.recursion"
+        ]
+      },
+      "test_first": {
+        "selected": "P004",
+        "public_adequate": true,
+        "heldout_correct": false,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 2,
+        "holdout_total": 4,
+        "seconds": 0,
+        "model_calls": 0,
+        "tokens": 0,
+        "trace": [],
+        "diff": "--- before.py\n+++ after.py\n@@ -1,5 +1,5 @@\n def gcd(a, b):\n-    if b == 0:\n+    if (b >= 0):\n         return a\n     else:\n         return gcd(a % b, b)\n"
+      },
+      "single": {
+        "selected": "P008",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 4,
+        "holdout_total": 4,
+        "seconds": 4.556,
+        "model_calls": 1,
+        "tokens": 749,
+        "trace": [
+          {
+            "agent": "Single-agent baseline",
+            "output": {
+              "id": "P008"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -2,7 +2,7 @@\n     if b == 0:\n         return a\n     else:\n-        return gcd(a % b, b)\n+        return gcd(b, a % b)\n \n \n \"\"\"\n"
+      },
+      "team": {
+        "selected": "P008",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 4,
+        "holdout_total": 4,
+        "seconds": 37.389,
+        "model_calls": 10,
+        "tokens": 4375,
+        "trace": [
+          {
+            "agent": "Issue triage",
+            "output": {
+              "text": "The gcd function returns the greatest common divisor of two nonnegative integers, but it fails when the second argument is zero, causing a RecursionError. The intended behavior is to return the first argument when the second argument is zero, but the current implementation returns the second. The `g"
+            }
+          },
+          {
+            "agent": "Failure investigator",
+            "output": {
+              "text": "The failing public input is `[[17, 0], 17]` and the expected behavior is that the function should return `17` when the second argument is zero, but the current implementation returns `13`."
+            }
+          },
+          {
+            "agent": "Code locator",
+            "output": {
+              "text": "The suspicious line or expression is in the `gcd` function, specifically in the `if b == 0:` condition. The current implementation returns `a` when `b` is zero, which is incorrect. The correct behavior should be to return `b` when `b` is zero, as the greatest common divisor of any number and zero is"
+            }
+          },
+          {
+            "agent": "Root cause analyst",
+            "output": {
+              "text": "The root cause of the issue is that the function `gcd` does not correctly handle the case when `b` is zero. The current implementation returns `a` when `b` is zero, which is incorrect. The correct behavior should be to return `b` when `b` is zero, as the greatest common divisor of any number andzero"
+            }
+          },
+          {
+            "agent": "Patch proposer",
+            "output": {
+              "id": "P008"
+            }
+          },
+          {
+            "agent": "Alternative proposer",
+            "output": {
+              "id": "P008"
+            }
+          },
+          {
+            "agent": "Test engineer",
+            "output": {
+              "id": "T1"
+            }
+          },
+          {
+            "agent": "Patch risk reviewer",
+            "output": {
+              "text": "The proposed AST mutations for unintended changes, overfitting, and preservation of input/output behavior are as follows:\n\n1. In the function `gcd`, the line `gcd(a % b, b)` is replaced with `gcd(b, a % b)`. This change preserves the original behavior of the function and does not introduce any new, "
+            }
+          },
+          {
+            "agent": "Patch adjudicator",
+            "output": {
+              "id": "P008"
+            }
+          },
+          {
+            "agent": "Release reviewer",
+            "output": {
+              "text": "The change in the `gcd` function in `after.py` is to swap the order of the arguments in the recursive call. This change does not affect the public functionality of the function, as it still correctly computes the greatest common divisor of two numbers. The remaining test limitations are that the `g`"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -2,7 +2,7 @@\n     if b == 0:\n         return a\n     else:\n-        return gcd(a % b, b)\n+        return gcd(b, a % b)\n \n \n \"\"\"\n"
+      }
+    },
+    {
+      "case": "levenshtein",
+      "public_cases": 2,
+      "heldout_cases": 3,
+      "candidates": 56,
+      "public_passing_candidates": 2,
+      "preparation_seconds": 0.296,
+      "retrieval": {
+        "bm25": [
+          "levenshtein.contract",
+          "levenshtein.code",
+          "to_base.contract",
+          "find_in_sorted.code"
+        ],
+        "faiss": [
+          "levenshtein.code",
+          "levenshtein.contract",
+          "find_in_sorted.code",
+          "to_base.code"
+        ],
+        "chroma": [
+          "levenshtein.code",
+          "levenshtein.contract",
+          "find_in_sorted.code",
+          "to_base.code"
+        ],
+        "hybrid": [
+          "levenshtein.code",
+          "levenshtein.contract",
+          "find_in_sorted.code",
+          "to_base.contract"
+        ]
+      },
+      "test_first": {
+        "selected": "P033",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 3,
+        "holdout_total": 3,
+        "seconds": 0,
+        "model_calls": 0,
+        "tokens": 0,
+        "trace": [],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n         return len(source) or len(target)\n \n     elif source[0] == target[0]:\n-        return 1 + levenshtein(source[1:], target[1:])\n+        return 0 + levenshtein(source[1:], target[1:])\n \n     else:\n         return 1 + min(\n"
+      },
+      "single": {
+        "selected": "P028",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 3,
+        "holdout_total": 3,
+        "seconds": 5.383,
+        "model_calls": 1,
+        "tokens": 888,
+        "trace": [
+          {
+            "agent": "Single-agent baseline",
+            "output": {
+              "id": "P028"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n         return len(source) or len(target)\n \n     elif source[0] == target[0]:\n-        return 1 + levenshtein(source[1:], target[1:])\n+        return levenshtein(source[1:], target[1:])\n \n     else:\n         return 1 + min(\n"
+      },
+      "team": {
+        "selected": "P028",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 3,
+        "holdout_total": 3,
+        "seconds": 47.122,
+        "model_calls": 10,
+        "tokens": 5802,
+        "trace": [
+          {
+            "agent": "Issue triage",
+            "output": {
+              "text": "The function `levenshtein` calculates the Levenshtein distance between two strings, which is the minimum number of single-character edits required to transform one string into the other. The function returns the distance between the source and target strings. The function is intended to be used to衡量"
+            }
+          },
+          {
+            "agent": "Failure investigator",
+            "output": {
+              "text": "The function `levenshtein` calculates the Levenshtein distance between two strings, which is the minimum number of single-character edits required to transform one string into the other. The function returns the distance between the source and target strings. The function is intended to be used to衡量"
+            }
+          },
+          {
+            "agent": "Code locator",
+            "output": {
+              "text": "The function `levenshtein` calculates the Levenshtein distance between two strings, which is the minimum number of single-character edits required to transform one string into the other. The function returns the distance between the source and target strings. The function is intended to be used to衡量"
+            }
+          },
+          {
+            "agent": "Root cause analyst",
+            "output": {
+              "text": "The function `levenshtein` calculates the Levenshtein distance between two strings, which is the minimum number of single-character edits required to transform one string into the other. The function returns the distance between the source and target strings. The function is intended to be used to衡量"
+            }
+          },
+          {
+            "agent": "Patch proposer",
+            "output": {
+              "id": "P028"
+            }
+          },
+          {
+            "agent": "Alternative proposer",
+            "output": {
+              "id": "P033"
+            }
+          },
+          {
+            "agent": "Test engineer",
+            "output": {
+              "id": "T1"
+            }
+          },
+          {
+            "agent": "Patch risk reviewer",
+            "output": {
+              "text": "The proposed AST mutations for unintended changes, overfitting, and preservation of input/output behavior are as follows:\n\n1. The line 6 of the function `levenshtein` is modified from `1` to `0`. This change does not affect the functionality of the function but may lead to unexpected behavior if the"
+            }
+          },
+          {
+            "agent": "Patch adjudicator",
+            "output": {
+              "id": "P028"
+            }
+          },
+          {
+            "agent": "Release reviewer",
+            "output": {
+              "text": "The change in the `levenshtein` function in `before.py` to `after.py` is to replace the recursive call to `levenshtein` with a direct call to `min` to find the minimum of the two recursive calls. This change does not introduce any new tests or changes that would affect the public API. The public API"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n         return len(source) or len(target)\n \n     elif source[0] == target[0]:\n-        return 1 + levenshtein(source[1:], target[1:])\n+        return levenshtein(source[1:], target[1:])\n \n     else:\n         return 1 + min(\n"
+      }
+    },
+    {
+      "case": "next_permutation",
+      "public_cases": 2,
+      "heldout_cases": 6,
+      "candidates": 78,
+      "public_passing_candidates": 2,
+      "preparation_seconds": 0.354,
+      "retrieval": {
+        "bm25": [
+          "next_permutation.code",
+          "next_permutation.contract",
+          "find_in_sorted.contract",
+          "pascal.contract"
+        ],
+        "faiss": [
+          "next_permutation.code",
+          "next_permutation.contract",
+          "pascal.contract",
+          "quicksort.code"
+        ],
+        "chroma": [
+          "next_permutation.code",
+          "next_permutation.contract",
+          "pascal.contract",
+          "quicksort.code"
+        ],
+        "hybrid": [
+          "next_permutation.code",
+          "next_permutation.contract",
+          "pascal.contract",
+          "find_in_sorted.contract"
+        ]
+      },
+      "test_first": {
+        "selected": "P047",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 6,
+        "holdout_total": 6,
+        "seconds": 0,
+        "model_calls": 0,
+        "tokens": 0,
+        "trace": [],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n     for i in range(len(perm) - 2, -1, -1):\n         if perm[i] < perm[i + 1]:\n             for j in range(len(perm) - 1, i, -1):\n-                if perm[j] < perm[i]:\n+                if (perm[j] > perm[i]):\n                     next_perm = list(perm)\n                     next_perm[i], next_perm[j] = perm[j], perm[i]\n                     next_perm[i + 1:] = reversed(next_perm[i + 1:])\n"
+      },
+      "single": {
+        "selected": "P048",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 6,
+        "holdout_total": 6,
+        "seconds": 5.21,
+        "model_calls": 1,
+        "tokens": 869,
+        "trace": [
+          {
+            "agent": "Single-agent baseline",
+            "output": {
+              "id": "P048"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n     for i in range(len(perm) - 2, -1, -1):\n         if perm[i] < perm[i + 1]:\n             for j in range(len(perm) - 1, i, -1):\n-                if perm[j] < perm[i]:\n+                if (perm[j] >= perm[i]):\n                     next_perm = list(perm)\n                     next_perm[i], next_perm[j] = perm[j], perm[i]\n                     next_perm[i + 1:] = reversed(next_perm[i + 1:])\n"
+      },
+      "team": {
+        "selected": "P048",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 6,
+        "holdout_total": 6,
+        "seconds": 46.082,
+        "model_calls": 10,
+        "tokens": 5683,
+        "trace": [
+          {
+            "agent": "Issue triage",
+            "output": {
+              "text": "The function `next_permutation` does not correctly find the next permutation of a list of unique integers, as it does not handle cases where the list is already in descending order or has no next permutation. The intended behavior is to return the lexicographically next permutation of the elements,但"
+            }
+          },
+          {
+            "agent": "Failure investigator",
+            "output": {
+              "text": "The function `next_permutation` does not correctly find the next permutation of a list of unique integers, as it does not handle cases where the list is already in descending order or has no next permutation. The intended behavior is to return the lexicographically next permutation of the elements, "
+            }
+          },
+          {
+            "agent": "Code locator",
+            "output": {
+              "text": "The function `next_permutation` does not correctly find the next permutation of a list of unique integers, as it does not handle cases where the list is already in descending order or has no next permutation. The intended behavior is to return the lexicographically next permutation of the elements, "
+            }
+          },
+          {
+            "agent": "Root cause analyst",
+            "output": {
+              "text": "The function `next_permutation` does not correctly find the next permutation of a list of unique integers, as it does not handle cases where the list is already in descending order or has no next permutation. The intended behavior is to return the lexicographically next permutation of the elements, "
+            }
+          },
+          {
+            "agent": "Patch proposer",
+            "output": {
+              "id": "P048"
+            }
+          },
+          {
+            "agent": "Alternative proposer",
+            "output": {
+              "id": "P047"
+            }
+          },
+          {
+            "agent": "Test engineer",
+            "output": {
+              "id": "T1"
+            }
+          },
+          {
+            "agent": "Patch risk reviewer",
+            "output": {
+              "text": "The proposed AST mutations for unintended changes, overfitting, and preservation of input/output behavior are as follows:\n\n1. In the line 6 of the function `next_permutation`, the condition `perm[j] < perm[i]` is changed to `(perm[j] > perm[i])`. This change is intended to ensure that the next_perm,"
+            }
+          },
+          {
+            "agent": "Patch adjudicator",
+            "output": {
+              "id": "P048"
+            }
+          },
+          {
+            "agent": "Release reviewer",
+            "output": {
+              "text": "The selected change modifies the `next_permutation` function to ensure that if the current permutation is already the largest possible, it returns the smallest permutation instead. The remaining test limitations are that the function should pass all the existing test cases, and there are no unobserv"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n     for i in range(len(perm) - 2, -1, -1):\n         if perm[i] < perm[i + 1]:\n             for j in range(len(perm) - 1, i, -1):\n-                if perm[j] < perm[i]:\n+                if (perm[j] >= perm[i]):\n                     next_perm = list(perm)\n                     next_perm[i], next_perm[j] = perm[j], perm[i]\n                     next_perm[i + 1:] = reversed(next_perm[i + 1:])\n"
+      }
+    },
+    {
+      "case": "pascal",
+      "public_cases": 2,
+      "heldout_cases": 3,
+      "candidates": 70,
+      "public_passing_candidates": 3,
+      "preparation_seconds": 0.149,
+      "retrieval": {
+        "bm25": [
+          "pascal.code",
+          "pascal.contract",
+          "next_permutation.contract",
+          "bitcount.contract"
+        ],
+        "faiss": [
+          "pascal.contract",
+          "pascal.code",
+          "next_permutation.code",
+          "bitcount.code"
+        ],
+        "chroma": [
+          "pascal.contract",
+          "pascal.code",
+          "next_permutation.code",
+          "bitcount.code"
+        ],
+        "hybrid": [
+          "pascal.code",
+          "pascal.contract",
+          "next_permutation.code",
+          "next_permutation.contract"
+        ]
+      },
+      "test_first": {
+        "selected": "P017",
+        "public_adequate": true,
+        "heldout_correct": false,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 0,
+        "holdout_total": 3,
+        "seconds": 0,
+        "model_calls": 0,
+        "tokens": 0,
+        "trace": [],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n     rows = [[1]]\n     for r in range(1, n):\n         row = []\n-        for c in range(0, r):\n+        for c in range(-1, r):\n             upleft = rows[r - 1][c - 1] if c > 0 else 0\n             upright = rows[r - 1][c] if c < r else 0\n             row.append(upleft + upright)\n"
+      },
+      "single": {
+        "selected": "P010",
+        "public_adequate": true,
+        "heldout_correct": false,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 0,
+        "holdout_total": 3,
+        "seconds": 5.131,
+        "model_calls": 1,
+        "tokens": 820,
+        "trace": [
+          {
+            "agent": "Single-agent baseline",
+            "output": {
+              "id": "P010"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n     rows = [[1]]\n     for r in range(1, n):\n         row = []\n-        for c in range(0, r):\n+        for c in range(0 - 1, r):\n             upleft = rows[r - 1][c - 1] if c > 0 else 0\n             upright = rows[r - 1][c] if c < r else 0\n             row.append(upleft + upright)\n"
+      },
+      "team": {
+        "selected": "P017",
+        "public_adequate": true,
+        "heldout_correct": false,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 0,
+        "holdout_total": 3,
+        "seconds": 44.752,
+        "model_calls": 10,
+        "tokens": 5319,
+        "trace": [
+          {
+            "agent": "Issue triage",
+            "output": {
+              "text": "The function `pascal` returns the first `n` rows of Pascal's triangle, but it fails to correctly calculate the values for the first row and the first column of the triangle. The intended behavior is to return a list of lists where each inner list represents a row of the triangle, and the values in a"
+            }
+          },
+          {
+            "agent": "Failure investigator",
+            "output": {
+              "text": "The function `pascal` returns the first `n` rows of Pascal's triangle, but it fails to correctly calculate the values for the first row and the first column of the triangle. The intended behavior is to return a list of lists where each inner list represents a row of the triangle, and the values in a"
+            }
+          },
+          {
+            "agent": "Code locator",
+            "output": {
+              "text": "The function `pascal` returns the first `n` rows of Pascal's triangle, but it fails to correctly calculate the values for the first row and the first column of the triangle. The intended behavior is to return a list of lists where each inner list represents a row of the triangle, and the values in a"
+            }
+          },
+          {
+            "agent": "Root cause analyst",
+            "output": {
+              "text": "The intended behavior is to return a list of lists where each inner list represents a row of the triangle, and the values in a row are the sum of the values in the two rows above it. However, the current implementation only calculates the values for the first row and the first column of the triangle"
+            }
+          },
+          {
+            "agent": "Patch proposer",
+            "output": {
+              "id": "P017"
+            }
+          },
+          {
+            "agent": "Alternative proposer",
+            "output": {
+              "id": "P017"
+            }
+          },
+          {
+            "agent": "Test engineer",
+            "output": {
+              "id": "T1"
+            }
+          },
+          {
+            "agent": "Patch risk reviewer",
+            "output": {
+              "text": "The proposed AST mutations for unintended changes, overfitting, and preservation of input/output behavior are as follows:\n\n1. The line 6 of the code has been modified from `0` to `-1`. This change is intended to ensure that the code does not attempt to access an index that is out of bounds, which is"
+            }
+          },
+          {
+            "agent": "Patch adjudicator",
+            "output": {
+              "id": "P017"
+            }
+          },
+          {
+            "agent": "Release reviewer",
+            "output": {
+              "text": "The selected change modifies the `pascal` function to correctly calculate the Pascal triangle for a given number of rows. The patch adds a check to ensure that the loop iterates from `-1` to `r` instead of `0` to `r - 1`, which is necessary to correctly handle the first row and the first column of a"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n     rows = [[1]]\n     for r in range(1, n):\n         row = []\n-        for c in range(0, r):\n+        for c in range(-1, r):\n             upleft = rows[r - 1][c - 1] if c > 0 else 0\n             upright = rows[r - 1][c] if c < r else 0\n             row.append(upleft + upright)\n"
+      }
+    },
+    {
+      "case": "to_base",
+      "public_cases": 2,
+      "heldout_cases": 8,
+      "candidates": 35,
+      "public_passing_candidates": 1,
+      "preparation_seconds": 0.138,
+      "retrieval": {
+        "bm25": [
+          "to_base.contract",
+          "to_base.code",
+          "gcd.code",
+          "levenshtein.contract"
+        ],
+        "faiss": [
+          "to_base.code",
+          "to_base.contract",
+          "levenshtein.code",
+          "levenshtein.contract"
+        ],
+        "chroma": [
+          "to_base.code",
+          "to_base.contract",
+          "levenshtein.code",
+          "levenshtein.contract"
+        ],
+        "hybrid": [
+          "to_base.code",
+          "to_base.contract",
+          "levenshtein.contract",
+          "gcd.code"
+        ]
+      },
+      "test_first": {
+        "selected": "P033",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 8,
+        "holdout_total": 8,
+        "seconds": 0,
+        "model_calls": 0,
+        "tokens": 0,
+        "trace": [],
+        "diff": "--- before.py\n+++ after.py\n@@ -6,7 +6,7 @@\n     while num > 0:\n         i = num % b\n         num = num // b\n-        result = result + alphabet[i]\n+        result = (alphabet[i] + result)\n     return result\n \n \n"
+      },
+      "single": {
+        "selected": "P006",
+        "public_adequate": false,
+        "heldout_correct": false,
+        "abstained": false,
+        "public_passed": 1,
+        "holdout_passed": 1,
+        "holdout_total": 8,
+        "seconds": 4.924,
+        "model_calls": 1,
+        "tokens": 785,
+        "trace": [
+          {
+            "agent": "Single-agent baseline",
+            "output": {
+              "id": "P006"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -2,7 +2,7 @@\n import string\n def to_base(num, b):\n     result = ''\n-    alphabet = string.digits + string.ascii_uppercase\n+    alphabet = string.digits\n     while num > 0:\n         i = num % b\n         num = num // b\n"
+      },
+      "team": {
+        "selected": "P033",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 8,
+        "holdout_total": 8,
+        "seconds": 40.986,
+        "model_calls": 10,
+        "tokens": 4891,
+        "trace": [
+          {
+            "agent": "Issue triage",
+            "output": {
+              "text": "The bug symptom is that the function `to_base` does not correctly convert the input number to the target base. The intended behavior is to return a string representing the value of the input number in the target base, but the function currently returns an empty string. The bug is caused by the fact "
+            }
+          },
+          {
+            "agent": "Failure investigator",
+            "output": {
+              "text": "The failing public input is `to_base(31, 16)` and the expected output is `'1F'`, but the observed output is an empty string. The bug is caused by the fact that the function `to_base` does not correctly convert the input number to the target base. The intended behavior is to return a string represent"
+            }
+          },
+          {
+            "agent": "Code locator",
+            "output": {
+              "text": "to_base\ndef to_base(num, b):\n    result = ''\n    alphabet = string.digits + string.ascii_uppercase\n    while num > 0:\n        i = num % b\n        num = num // b\n        result = result + alphabet[i]\n    return result"
+            }
+          },
+          {
+            "agent": "Root cause analyst",
+            "output": {
+              "text": "The root cause of the issue is that the function does not handle the case where the input number is 0. The function returns an empty string when the input number is 0, which is incorrect because 0 should be represented as '0' in any base. The invariant that should hold is that the function should be"
+            }
+          },
+          {
+            "agent": "Patch proposer",
+            "output": {
+              "id": "P012"
+            }
+          },
+          {
+            "agent": "Alternative proposer",
+            "output": {
+              "id": "P006"
+            }
+          },
+          {
+            "agent": "Test engineer",
+            "output": {
+              "id": "T1"
+            }
+          },
+          {
+            "agent": "Patch risk reviewer",
+            "output": {
+              "text": "The proposed AST mutations for unintended changes, overfitting, and preservation of input/output behavior are as follows:\n\n1. In the function `to_base`, the line `num > 0` is changed to `(num != 0)`. This change ensures that the function will not raise a `ZeroDivisionError` when `num` is 0, which is"
+            }
+          },
+          {
+            "agent": "Patch adjudicator",
+            "output": {
+              "id": "P033"
+            }
+          },
+          {
+            "agent": "Release reviewer",
+            "output": {
+              "text": "The selected change modifies the `to_base` function to concatenate the characters of the alphabet in reverse order before adding them to the result string. The remaining test limitations are that the function does not handle negative numbers correctly and does not handle the case where the base is 1"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -6,7 +6,7 @@\n     while num > 0:\n         i = num % b\n         num = num // b\n-        result = result + alphabet[i]\n+        result = (alphabet[i] + result)\n     return result\n \n \n"
+      }
+    },
+    {
+      "case": "find_in_sorted",
+      "public_cases": 2,
+      "heldout_cases": 5,
+      "candidates": 57,
+      "public_passing_candidates": 6,
+      "preparation_seconds": 0.127,
+      "retrieval": {
+        "bm25": [
+          "find_in_sorted.code",
+          "find_in_sorted.contract",
+          "quicksort.code",
+          "pascal.contract"
+        ],
+        "faiss": [
+          "find_in_sorted.code",
+          "find_in_sorted.contract",
+          "quicksort.code",
+          "quicksort.contract"
+        ],
+        "chroma": [
+          "find_in_sorted.code",
+          "find_in_sorted.contract",
+          "quicksort.code",
+          "quicksort.contract"
+        ],
+        "hybrid": [
+          "find_in_sorted.code",
+          "find_in_sorted.contract",
+          "quicksort.code",
+          "pascal.contract"
+        ]
+      },
+      "test_first": {
+        "selected": "P017",
+        "public_adequate": true,
+        "heldout_correct": false,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 3,
+        "holdout_total": 5,
+        "seconds": 0,
+        "model_calls": 0,
+        "tokens": 0,
+        "trace": [],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n         if start == end:\n             return -1\n         mid = start + (end - start) // 2\n-        if x < arr[mid]:\n+        if (x > arr[mid]):\n             return binsearch(start, mid)\n         elif x > arr[mid]:\n             return binsearch(mid, end)\n"
+      },
+      "single": {
+        "selected": "P020",
+        "public_adequate": true,
+        "heldout_correct": false,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 4,
+        "holdout_total": 5,
+        "seconds": 5.036,
+        "model_calls": 1,
+        "tokens": 868,
+        "trace": [
+          {
+            "agent": "Single-agent baseline",
+            "output": {
+              "id": "P020"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n         if start == end:\n             return -1\n         mid = start + (end - start) // 2\n-        if x < arr[mid]:\n+        if (x != arr[mid]):\n             return binsearch(start, mid)\n         elif x > arr[mid]:\n             return binsearch(mid, end)\n"
+      },
+      "team": {
+        "selected": "P020",
+        "public_adequate": true,
+        "heldout_correct": false,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 4,
+        "holdout_total": 5,
+        "seconds": 44.324,
+        "model_calls": 10,
+        "tokens": 5606,
+        "trace": [
+          {
+            "agent": "Issue triage",
+            "output": {
+              "text": "The bug symptom is that the function does not return the correct index when the target is found in the sorted array. The intended behavior is to return the index of the target if it exists in the array, or -1 if it does not. The bug is caused by the recursion depth exceeding the maximum limit when a"
+            }
+          },
+          {
+            "agent": "Failure investigator",
+            "output": {
+              "text": "The bug symptom is that the function does not return the correct index when the target is found in the sorted array. The intended behavior is to return the index of the target if it exists in the array, or -1 if it does not. The bug is caused by the recursion depth exceeding the maximum limit when a"
+            }
+          },
+          {
+            "agent": "Code locator",
+            "output": {
+              "text": "find_in_sorted\ndef find_in_sorted(arr, x):\n    def binsearch(start, end):\n        if start == end:\n            return -1\n        mid = start + (end - start) // 2\n        if x < arr[mid]:\n            return binsearch(start, mid)\n        elif x > arr[mid]:\n            return binsearch(mid, end)\n\n    #"
+            }
+          },
+          {
+            "agent": "Root cause analyst",
+            "output": {
+              "text": "The likely root cause of the recursion error is that the binary search function is not properly terminating when it finds the target value. The invariant that should hold is that the binary search function will always return the correct index of the target value if it exists in the array, or -1 if x"
+            }
+          },
+          {
+            "agent": "Patch proposer",
+            "output": {
+              "id": "P020"
+            }
+          },
+          {
+            "agent": "Alternative proposer",
+            "output": {
+              "id": "P020"
+            }
+          },
+          {
+            "agent": "Test engineer",
+            "output": {
+              "id": "T1"
+            }
+          },
+          {
+            "agent": "Patch risk reviewer",
+            "output": {
+              "text": "The proposed AST mutations for unintended changes, overfitting, and preservation of input/output behavior are as follows:\n\n1. In the `binsearch` function, the condition `x < arr[mid]` is changed to `(x != arr[mid])`. This change ensures that the function correctly identifies the index of the element"
+            }
+          },
+          {
+            "agent": "Patch adjudicator",
+            "output": {
+              "id": "P020"
+            }
+          },
+          {
+            "agent": "Release reviewer",
+            "output": {
+              "text": "The selected change modifies the `find_in_sorted` function to handle cases where the element to search for is equal to the middle element. The original code incorrectly returned -1 in such cases, which is not a valid index. The modified code now returns the index of the middle element if the element"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n         if start == end:\n             return -1\n         mid = start + (end - start) // 2\n-        if x < arr[mid]:\n+        if (x != arr[mid]):\n             return binsearch(start, mid)\n         elif x > arr[mid]:\n             return binsearch(mid, end)\n"
+      }
+    },
+    {
+      "case": "quicksort",
+      "public_cases": 2,
+      "heldout_cases": 11,
+      "candidates": 30,
+      "public_passing_candidates": 2,
+      "preparation_seconds": 0.073,
+      "retrieval": {
+        "bm25": [
+          "quicksort.code",
+          "find_in_sorted.contract",
+          "quicksort.contract",
+          "find_in_sorted.code"
+        ],
+        "faiss": [
+          "quicksort.code",
+          "quicksort.contract",
+          "find_in_sorted.contract",
+          "find_in_sorted.code"
+        ],
+        "chroma": [
+          "quicksort.code",
+          "quicksort.contract",
+          "find_in_sorted.contract",
+          "find_in_sorted.code"
+        ],
+        "hybrid": [
+          "quicksort.code",
+          "find_in_sorted.contract",
+          "quicksort.contract",
+          "find_in_sorted.code"
+        ]
+      },
+      "test_first": {
+        "selected": "P017",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 11,
+        "holdout_total": 11,
+        "seconds": 0,
+        "model_calls": 0,
+        "tokens": 0,
+        "trace": [],
+        "diff": "--- before.py\n+++ after.py\n@@ -3,7 +3,7 @@\n         return []\n \n     pivot = arr[0]\n-    lesser = quicksort([x for x in arr[1:] if x < pivot])\n+    lesser = quicksort([x for x in arr[1:] if (x <= pivot)])\n     greater = quicksort([x for x in arr[1:] if x > pivot])\n     return lesser + [pivot] + greater\n \n"
+      },
+      "single": {
+        "selected": "P024",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 11,
+        "holdout_total": 11,
+        "seconds": 5.316,
+        "model_calls": 1,
+        "tokens": 869,
+        "trace": [
+          {
+            "agent": "Single-agent baseline",
+            "output": {
+              "id": "P024"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -4,7 +4,7 @@\n \n     pivot = arr[0]\n     lesser = quicksort([x for x in arr[1:] if x < pivot])\n-    greater = quicksort([x for x in arr[1:] if x > pivot])\n+    greater = quicksort([x for x in arr[1:] if (x >= pivot)])\n     return lesser + [pivot] + greater\n \n \"\"\"\n"
+      },
+      "team": {
+        "selected": "P024",
+        "public_adequate": true,
+        "heldout_correct": true,
+        "abstained": false,
+        "public_passed": 2,
+        "holdout_passed": 11,
+        "holdout_total": 11,
+        "seconds": 41.844,
+        "model_calls": 10,
+        "tokens": 5522,
+        "trace": [
+          {
+            "agent": "Issue triage",
+            "output": {
+              "text": "The quicksort function returns the elements of the input array in sorted order, but it fails to correctly sort the array when the input array contains duplicate elements."
+            }
+          },
+          {
+            "agent": "Failure investigator",
+            "output": {
+              "text": "The quicksort function returns the elements of the input array in sorted order, but it fails to correctly sort the array when the input array contains duplicate elements."
+            }
+          },
+          {
+            "agent": "Code locator",
+            "output": {
+              "text": "quicksort\ndef quicksort(arr):\n    if not arr:\n        return []\n\n    pivot = arr[0]\n    lesser = quicksort([x for x in arr[1:] if x < pivot])\n    greater = quicksort([x for x in arr[1:] if x > pivot])\n    return lesser + [pivot] + greater"
+            }
+          },
+          {
+            "agent": "Root cause analyst",
+            "output": {
+              "text": "The likely root cause of the issue is that the pivot is not correctly chosen or the partitioning logic is flawed. The invariant that should hold is that the elements in the lesser list are less than the pivot, and the elements in the greater list are greater than the pivot. This ensures that the sub"
+            }
+          },
+          {
+            "agent": "Patch proposer",
+            "output": {
+              "id": "P024"
+            }
+          },
+          {
+            "agent": "Alternative proposer",
+            "output": {
+              "id": "P024"
+            }
+          },
+          {
+            "agent": "Test engineer",
+            "output": {
+              "id": "T1"
+            }
+          },
+          {
+            "agent": "Patch risk reviewer",
+            "output": {
+              "text": "The proposed AST mutations for unintended changes, overfitting, and preservation of input/output behavior are as follows:\n\n1. In the function `quicksort`, the line `x > pivot` is replaced with `(x >= pivot)`. This change preserves the input-output behavior as the function still sorts the elements of"
+            }
+          },
+          {
+            "agent": "Patch adjudicator",
+            "output": {
+              "id": "P024"
+            }
+          },
+          {
+            "agent": "Release reviewer",
+            "output": {
+              "text": "The selected change in the `quicksort` function is to modify the condition in the `greater` list comprehension to include `x >= pivot` instead of `x > pivot`. This change ensures that all elements greater than or equal to the pivot are included in the `greater` list, which is necessary for the quick"
+            }
+          }
+        ],
+        "diff": "--- before.py\n+++ after.py\n@@ -4,7 +4,7 @@\n \n     pivot = arr[0]\n     lesser = quicksort([x for x in arr[1:] if x < pivot])\n-    greater = quicksort([x for x in arr[1:] if x > pivot])\n+    greater = quicksort([x for x in arr[1:] if (x >= pivot)])\n     return lesser + [pivot] + greater\n \n \"\"\"\n"
+      }
+    }
+  ]
+}

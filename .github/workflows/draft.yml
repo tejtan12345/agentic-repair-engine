@@ -1,0 +1,22 @@
+name: Draft repair review
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Existing operator-reviewed repair branch
+        required: true
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open draft only; never merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.branch }}
+          REPO: ${{ github.repository }}
+        run: |
+          [[ "$BRANCH" =~ ^repair/[A-Za-z0-9._-]+$ ]] || exit 1
+          gh pr create --repo "$REPO" --head "$BRANCH" --base main --draft --title "AI repair: human review required" --body "Operator-supplied branch. Review verification evidence and diff before approval. No automatic merge."
