@@ -15,7 +15,9 @@ def execute(case):
     fixtures=json.loads((Path(__file__).parent/"benchmark/fixtures.json").read_text())
     f=next(x for x in fixtures if x["name"]==case)
     public=script(case,f["public"]); adversarial=script(case,ORACLES[case])
-    def verify(files): return container_test(files,public),container_test(files,adversarial)
+    def verify(files):
+        public_ok = container_test(files, public)
+        return public_ok, public_ok and container_test(files, adversarial)
     embed=None
     if os.getenv("EMBEDDINGS_DIR"):
         from embeddings import onnx_embedder
@@ -31,4 +33,3 @@ def submit(job:Job):
 def status(job_id:str):
     task=queue.AsyncResult(job_id)
     return {"state":task.state,"result":task.result if task.successful() else None}
-

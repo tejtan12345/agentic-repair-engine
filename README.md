@@ -2,6 +2,24 @@
 
 Independent repository-level Python repair prototype. Original project remains unchanged.
 
+## Compact repair path
+
+The CLI and fixture API begin with one model call that combines diagnosis and a small source edit. The edit must identify an existing localized Python file and a unique literal span. Overlapping edits, invalid syntax and protected paths are rejected. A candidate that passes the public and independent suites ends the run. If the first candidate fails and the sample budget allows escalation, the engine requests optional diagnosis and samples the remaining full-file proposals in parallel. Duplicate candidates are verified once, public failures skip the independent suite, and an unresolved case abstains.
+
+```mermaid
+flowchart LR
+  A[Rank relevant source] --> B[One compact edit request]
+  B --> C[Validate and run both test suites]
+  C -->|Pass| D[Return verified patch for review]
+  C -->|Fail with budget| E[Diagnosis and parallel fallback proposals]
+  E --> F[Deduplicate and verify]
+  F -->|Pass| D
+  F -->|No passing candidate| G[Abstain]
+  C -->|Fail with no budget| G
+```
+
+A live Qwen2.5-Coder-1.5B GGUF run on three QuixBugs fixtures produced **one statically valid proposal in three model calls**. The JSON Schema variant took **7.67 seconds median** for generation plus static checks. The earlier JSON-object variant took **8.55 seconds median** with the same valid-proposal count. Each is a single three-case run, and neither measures end-to-end repair latency or verified accuracy. Docker was unavailable for this run. See [the schema trace](benchmark/compact-live.json) and [the JSON-object trace](benchmark/compact-json-object-live.json). With a compatible model endpoint running, use `python benchmark_compact.py` to reproduce the generation measurement.
+
 ## Architecture
 
 ```mermaid
@@ -84,9 +102,3 @@ Use tokenizer.json and onnx/model.onnx from all-MiniLM-L6-v2 revision 1110a243fd
 ## Attribution
 
 Original benchmark: https://github.com/tejtan12345/agentic-python-repair-lab at commit 4da932fe7e207f4a2ebfe14d1f2df6cdcf573860; the V2 branch documents a three-stage unmeasured selection experiment. Original measurements are archival, not new results. QuixBugs fixtures are from https://github.com/jkoppel/QuixBugs, pinned 4257f44b0ff1181dedaedee6a447e133219fcebf. The fixture data retains its original MIT notice in benchmark/QUIXBUGS_LICENSE.txt; the archived baseline results are attributed to the original project. New code is MIT licensed.
-
-
-
-
-
-

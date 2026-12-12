@@ -26,7 +26,9 @@ def run(files,reference,issue,public,adversarial,router,runner=container_test,em
             "buggy_public":runner(files,public),"buggy_adversarial":runner(files,adversarial)}
     if not checks["reference_public"] or not checks["reference_adversarial"] or checks["buggy_public"] or checks["buggy_adversarial"]:
         return {"status":"abstain","reason":"independent_oracle_or_reproduction_gate","baseline":checks}
-    def verify(candidate): return runner(candidate,public),runner(candidate,adversarial)
+    def verify(candidate):
+        public_ok = runner(candidate, public)
+        return public_ok, public_ok and runner(candidate, adversarial)
     result=repair(files,issue,verify,router,samples,embed)
     return {**result,"baseline":checks}
 

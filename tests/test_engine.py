@@ -1,5 +1,6 @@
+import json
 import unittest
-from engine import repair, retrieve, validate, container_test
+from engine import apply_edits, repair, retrieve, validate
 class Fake:
     def ask(self, role, prompt):
         return {"cause":"wrong constants"} if role=="diagnosis" else {"a.py":"x=2","b.py":"y=3"}
@@ -15,4 +16,52 @@ class Tests(unittest.TestCase):
     def test_scope(self):
         for patch in ({"../x.py":"x=2"},{"test_x.py":"x=2"},{"a.py":"! syntax"}):
             with self.assertRaises((ValueError,SyntaxError)): validate({"a.py":"x=1","test_x.py":"x=1"},patch)
+    def test_compact_exact_edits_preserve_surrounding_source(self):
+        files = {"a.py": "x=1\ny=2\n", "b.py": "z=3\n"}
+        patch = apply_edits(files, {"edits": [
+            {"path": "a.py", "old": "x=1", "new": "x=200"},
+            {"path": "a.py", "old": "y=2", "new": "y=5"},
+            {"path": "b.py", "old": "z=3", "new": "z=6"},
+        ]})
+        self.assertEqual(patch, {"a.py": "x=200\ny=5\n", "b.py": "z=6\n"})
+
+    def test_compact_rejects_ambiguous_and_overlapping_spans(self):
+        for old_spans in (["x"], ["x=1", "=1"]):
+            source = "x=1\nx=2\n" if len(old_spans) == 1 else "x=1\n"
+            with self.assertRaises(ValueError):
+                apply_edits({"a.py": source}, {"edits": [
+                    {"path": "a.py", "old": old, "new": "changed"} for old in old_spans
+                ]})
+
+    def test_compact_success_uses_one_model_call(self):
+        class Router:
+            calls = []
+            def propose_edit(self, issue, files):
+                self.calls.append("compact")
+                return {"a.py": "x=2"}
+            def ask(self, role, prompt):
+                self.calls.append(role)
+                raise AssertionError("fallback used")
+        router = Router()
+        result = repair({"a.py": "x=1"}, "fix x", lambda f: (True, f["a.py"] == "x=2"), router)
+        self.assertEqual(router.calls, ["compact"])
+        self.assertEqual(result["status"], "verified")
+
+    def test_fallback_continues_without_diagnosis_and_skips_duplicate(self):
+        class Router:
+            def propose_edit(self, issue, files):
+                return {"a.py": "x=2"}
+            def ask(self, role, prompt):
+                if role == "diagnosis":
+                    raise ValueError("malformed diagnosis")
+                return {"a.py": "x=2" if json.loads(prompt)["sample"] == 0 else "x=3"}
+        verified = []
+        def verify(files):
+            verified.append(files["a.py"])
+            return True, files["a.py"] == "x=3"
+        result = repair({"a.py": "x=1"}, "fix x", verify, Router())
+        self.assertEqual(verified, ["x=2", "x=3"])
+        self.assertEqual(result["unique_verifications"], 2)
+        self.assertEqual(result["patch"], {"a.py": "x=3"})
+
 if __name__=="__main__": unittest.main()

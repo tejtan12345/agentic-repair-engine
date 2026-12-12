@@ -28,7 +28,8 @@ def run():
         public=script(name,f["public"])
         adversarial=script(name,oracle)
         def verify(candidate):
-            return container_test(candidate,public),container_test(candidate,adversarial)
+            public_ok = container_test(candidate, public)
+            return public_ok, public_ok and container_test(candidate, adversarial)
         baseline_failed=not container_test(files,public)
         result=repair(files,f"Repair {name}; public examples: {f['public']!r}",verify,router,args.samples)
         held=container_test({"target.py":result["patch"]["target.py"]},script(name,f["holdout"])) if result["status"]=="verified" else None

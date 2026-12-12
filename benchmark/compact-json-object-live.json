@@ -1,0 +1,31 @@
+{
+  "scope": "Live Qwen2.5-Coder-1.5B GGUF under llama.cpp. Compact generation and static validation only. No candidate execution or correctness score.",
+  "median_seconds": 8.54667640000116,
+  "rows": [
+    {
+      "case": "bitcount",
+      "valid_proposal": true,
+      "proposal": {
+        "target.py": "\ndef bitcount(n):\n    count = 0\n    while n:\n        n &= n - 1\n        count += 1\n    return count\n\n\n\"\"\"\nBitcount\nbitcount\n\n\nInput:\n    n: a nonnegative int\n\nOutput:\n    The number of 1-bits in the binary encoding of n\n\nExamples:\n    >>> bitcount(127)\n    7\n    >>> bitcount(128)\n    1\n\"\"\"\n"
+      },
+      "seconds": 3.019902300002286,
+      "model_calls": 1
+    },
+    {
+      "case": "gcd",
+      "valid_proposal": false,
+      "error": "JSONDecodeError",
+      "detail": "Unterminated string starting at: line 6 column 14 (char 450)",
+      "seconds": 8.54667640000116,
+      "model_calls": 1
+    },
+    {
+      "case": "quicksort",
+      "valid_proposal": false,
+      "error": "JSONDecodeError",
+      "detail": "Unterminated string starting at: line 6 column 14 (char 433)",
+      "seconds": 9.457274500004132,
+      "model_calls": 1
+    }
+  ]
+}

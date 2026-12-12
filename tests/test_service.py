@@ -16,8 +16,11 @@ class ServiceIntegration(unittest.TestCase):
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
                 req=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-                prompt=req["messages"][-1]["content"]
-                obj={"cause":"wrong operator"} if "Diagnosis:" not in prompt else {"target.py":"def bitcount(n):\n    return n.bit_count()\n"}
+                if req["response_format"]["type"] == "json_schema":
+                    obj = {"edits": [{"path": "target.py", "old": "n ^= n - 1", "new": "n &= n - 1"}]}
+                else:
+                    self.send_error(500, "unexpected fallback")
+                    return
                 raw=json.dumps({"choices":[{"message":{"content":json.dumps(obj)}}]}).encode()
                 self.send_response(200); self.send_header("Content-Type","application/json"); self.send_header("Content-Length",str(len(raw))); self.end_headers(); self.wfile.write(raw)
             def log_message(self,*args): pass
@@ -39,11 +42,14 @@ class ServiceIntegration(unittest.TestCase):
                     time.sleep(1)
                 self.assertEqual(result["state"],"SUCCESS")
                 self.assertEqual(result["result"]["status"],"verified")
-                self.assertEqual(result["result"]["patch"]["target.py"],"def bitcount(n):\n    return n.bit_count()\n")
+                fixture_path = Path(__file__).resolve().parents[1] / "benchmark" / "fixtures.json"
+                fixtures = json.loads(fixture_path.read_text(encoding="utf-8"))
+                buggy = next(row["source"] for row in fixtures if row["name"] == "bitcount")
+                self.assertEqual(result["result"]["patch"]["target.py"], buggy.replace("n ^= n - 1", "n &= n - 1"))
+                self.assertEqual(result["result"]["unique_verifications"], 1)
+                self.assertEqual(len(result["result"]["trace"]), 1)
             self.assertFalse(AppTest.from_file(str(Path(__file__).resolve().parent.parent/"app.py")).run().exception)
         finally:
             server.shutdown(); server.server_close()
             if previous is None: os.environ.pop("MODEL_URL",None)
             else: os.environ["MODEL_URL"]=previous
-
-
