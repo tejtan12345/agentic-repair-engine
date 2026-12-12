@@ -53,3 +53,36 @@ jobs:
           REPAIR_SERVICE_TEST: '1'
 
 
+
+  live-model:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/verify/compact-repair'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare model and test image
+        run: |
+          mkdir -p "$RUNNER_TEMP/repair-model"
+          curl --fail --location --retry 3 --max-time 240             https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf             --output "$RUNNER_TEMP/repair-model/model.gguf"
+          sha256sum "$RUNNER_TEMP/repair-model/model.gguf"
+          docker pull python:3.12-slim
+          docker pull ghcr.io/ggml-org/llama.cpp:server
+          docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/ggml-org/llama.cpp:server
+      - name: Run live model and isolated tests on the same runner
+        env:
+          MODEL_URL: http://127.0.0.1:18080/v1
+        run: |
+          docker run -d --name scoped-repair-model -p 127.0.0.1:18080:8080             -v "$RUNNER_TEMP/repair-model:/models:ro"             ghcr.io/ggml-org/llama.cpp:server -m /models/model.gguf --host 0.0.0.0 -c 8192 -np 2 -t 4
+          trap 'docker logs --tail 15 scoped-repair-model; docker rm -f scoped-repair-model' EXIT
+          curl -fsS --retry 45 --retry-delay 2 --retry-all-errors http://127.0.0.1:18080/health
+          python benchmark_live.py --cases bitcount gcd quicksort --samples 2 --output benchmark/compact-end-to-end.json
+          python -c 'import json; d=json.load(open("benchmark/compact-end-to-end.json")); print("LIVE_BENCHMARK",json.dumps({"median_pipeline_seconds":d["median_pipeline_seconds"],"rows":[{k:r.get(k) for k in ("case","status","model_calls","seconds","holdout_all_pass")} for r in d["rows"]]}))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact-end-to-end
+          path: benchmark/compact-end-to-end.json
