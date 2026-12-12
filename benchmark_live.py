@@ -1,8 +1,9 @@
 """Live scoped QuixBugs generation benchmark; no unsafe host execution."""
 import json, argparse, math
+from time import perf_counter
 from pathlib import Path
 from statistics import median
-from engine import Router, repair, container_test
+from engine import GuidedRouter, Router, repair, container_test
 
 ORACLES={
  "bitcount":[([n],n.bit_count()) for n in [0,1,2,3,255,256,1023]],
@@ -14,6 +15,7 @@ def script(name,cases):
 def run():
     parser=argparse.ArgumentParser()
     parser.add_argument("--cases",nargs="+",default=["bitcount","gcd"])
+    parser.add_argument("--guided", action="store_true")
     parser.add_argument("--samples",type=int,default=2)
     parser.add_argument("--output",default="benchmark/live.json")
     args=parser.parse_args()
@@ -23,17 +25,19 @@ def run():
         name=f["name"]
         if name not in args.cases: continue
         oracle=ORACLES[name]
-        router=Router()
+        router=GuidedRouter() if args.guided else Router()
         files={"target.py":f["source"]}
         public=script(name,f["public"])
         adversarial=script(name,oracle)
         def verify(candidate):
             public_ok = container_test(candidate, public)
             return public_ok, public_ok and container_test(candidate, adversarial)
+        started = perf_counter()
         baseline_failed=not container_test(files,public)
         result=repair(files,f"Repair {name}; public examples: {f['public']!r}",verify,router,args.samples)
         held=container_test({"target.py":result["patch"]["target.py"]},script(name,f["holdout"])) if result["status"]=="verified" else None
-        rows.append({"case":name,"model_calls":router.calls,"baseline_public_failed_or_unavailable":baseline_failed,"holdout_all_pass":held,**result})
+        wall_seconds = perf_counter() - started
+        rows.append({"wall_seconds": wall_seconds, "case":name,"model_calls":router.calls,"baseline_public_failed_or_unavailable":baseline_failed,"holdout_all_pass":held,**result})
         Path(args.output).write_text(json.dumps({"rows":rows,"scope":"QuixBugs subset; Docker required for correctness","median_pipeline_seconds":median(r["seconds"] for r in rows)},indent=2))
         print(name,result["status"],router.calls,flush=True)
 if __name__=="__main__": run()

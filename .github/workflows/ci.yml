@@ -81,8 +81,11 @@ jobs:
           trap 'docker logs --tail 15 scoped-repair-model; docker rm -f scoped-repair-model' EXIT
           curl -fsS --retry 45 --retry-delay 2 --retry-all-errors http://127.0.0.1:18080/health
           python benchmark_live.py --cases bitcount gcd quicksort --samples 2 --output benchmark/compact-end-to-end.json
-          python -c 'import json; d=json.load(open("benchmark/compact-end-to-end.json")); print("LIVE_BENCHMARK",json.dumps({"median_pipeline_seconds":d["median_pipeline_seconds"],"rows":[{k:r.get(k) for k in ("case","status","model_calls","seconds","holdout_all_pass")} for r in d["rows"]]}))'
+          python benchmark_live.py --guided --cases bitcount gcd quicksort --samples 3 --output benchmark/guided-end-to-end.json
+          python -c 'import json; from statistics import median; paths=["compact","guided"]; docs={p:json.load(open(f"benchmark/{p}-end-to-end.json"))["rows"] for p in paths}; print("MATCHED_BENCHMARK",json.dumps({p:{"repaired":sum(r["holdout_all_pass"] is True and r["baseline_public_failed_or_unavailable"] for r in a),"calls":sum(r["model_calls"] for r in a),"median_decision_seconds":median(r["seconds"] for r in a),"median_total_seconds":median(r["wall_seconds"] for r in a),"rows":[{k:r.get(k) for k in ("case","status","model_calls","seconds","wall_seconds","holdout_all_pass","baseline_public_failed_or_unavailable")} for r in a]} for p,a in docs.items()}))'
       - uses: actions/upload-artifact@v4
         with:
-          name: compact-end-to-end
-          path: benchmark/compact-end-to-end.json
+          name: matched-live-repair-results
+          path: |
+            benchmark/compact-end-to-end.json
+            benchmark/guided-end-to-end.json

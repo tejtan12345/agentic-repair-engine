@@ -1,6 +1,6 @@
 import json
 import unittest
-from engine import apply_edits, repair, retrieve, validate
+from engine import apply_edits, apply_numbered_edits, repair, retrieve, validate
 class Fake:
     def ask(self, role, prompt):
         return {"cause":"wrong constants"} if role=="diagnosis" else {"a.py":"x=2","b.py":"y=3"}
@@ -63,5 +63,28 @@ class Tests(unittest.TestCase):
         self.assertEqual(verified, ["x=2", "x=3"])
         self.assertEqual(result["unique_verifications"], 2)
         self.assertEqual(result["patch"], {"a.py": "x=3"})
+
+    def test_numbered_edits_preserve_line_endings_and_reject_overlap(self):
+        source = {"a.py": "x = 1\r\ny = 2\r\n"}
+        first = {"path": "a.py", "start": 1, "end": 1, "text": "x = 3"}
+        self.assertEqual(apply_numbered_edits(source, {"edits": [first]}),
+                         {"a.py": "x = 3\r\ny = 2\r\n"})
+        for edits in ([first, first], [{**first, "end": 3}], [{**first, "start": True}]):
+            with self.assertRaises(ValueError):
+                apply_numbered_edits(source, {"edits": edits})
+
+    def test_guided_retry_receives_public_failure_and_stops_on_success(self):
+        class Guided:
+            def __init__(self):
+                self.feedback = []
+            def propose_numbered(self, issue, files, feedback, attempt):
+                self.feedback.append(feedback)
+                return {"a.py": "x=2" if attempt == 0 else "x=3"}
+        model = Guided()
+        result = repair({"a.py": "x=1"}, "fix x", lambda f: (f["a.py"] == "x=3", True), model)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(len(model.feedback), 2)
+        self.assertEqual(model.feedback[1]["reason"], "candidate failed the public regression examples")
+        self.assertIn("+x=2", model.feedback[1]["previous_edit"])
 
 if __name__=="__main__": unittest.main()

@@ -4,7 +4,7 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
-from engine import Router, repair, container_test
+from engine import GuidedRouter, repair, container_test
 from embeddings import onnx_embedder
 
 def snapshot(path):
@@ -47,7 +47,7 @@ def main():
     public=Path(args.public).read_text(encoding="utf-8")
     adversarial=Path(args.adversarial).read_text(encoding="utf-8")
     if public==adversarial: raise SystemExit("Independent test must differ from public test")
-    router=Router()
+    router=GuidedRouter()
     result=run(files,reference,Path(args.issue).read_text(encoding="utf-8"),public,adversarial,router,
                runner=lambda f,t:container_test(f,t,args.image),embed=onnx_embedder(args.embeddings) if args.embeddings else None,samples=args.samples)
     result.update({"base_commit":commit,"reference_commit":reference_commit,"model_calls":router.calls})
