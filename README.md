@@ -114,3 +114,19 @@ Original benchmark: https://github.com/tejtan12345/agentic-python-repair-lab at 
 With the optional stronger endpoint configured, the repository CLI can try at most six strict/inclusive comparison edits after model attempts fail. Enable this with the comparison-fallback flag. Every candidate must pass the usual public and independent regression suites. The benchmark additionally evaluates untouched held-out cases.
 
 The recorded Linux/Docker run repaired all three scoped algorithms in seven model calls. The 1.5B model repaired bitcount, the 7B model repaired GCD, and the deterministic fallback repaired quicksort by preserving duplicate pivot values. Quicksort's 7B request timed out. Median decision and total benchmark times were 42.92 s and 44.86 s respectively, and quicksort took 68.95 s including the reproduction and holdout checks. These results cover three curated correctness fixtures. [Live benchmark and artifact](https://github.com/tejtan12345/agentic-repair-engine/actions/runs/49046963915)
+
+## Synthetic 1,000-case comparison benchmark
+
+Run python benchmark_synthetic.py to reproduce the benchmark. It measures the deterministic comparison fallback across five generated bug families. Each candidate sees separate public and independent examples. Two held-out examples run after selection. The report includes verified repairs, abstentions, incorrect accepts, and timings. It exercises the existing comparison candidate generator with trusted local fixtures. The live model and Docker integration benchmarks are separate.
+
+## CI failure repair
+
+Save a failed Pytest log with traceback output and use the repository repair CLI:
+
+```sh
+python repo_repair.py --repo BUGGY --reference REFERENCE --issue issue.txt --ci-log pytest.log --public public_check.py --adversarial independent_check.py --output ci-review.json
+```
+
+Supply clean source and independently reviewed reference checkouts, a short issue description, and distinct trusted regression scripts. The log provides tracked source paths, lines and function names. Only those extracted locations and the operator's issue text supplement the model's source context. Missing traceback evidence returns an abstention. A verified review report includes the patch, unified diff, commit IDs and reproduction checks. The operator can review the result locally and use prepare_review.py to prepare a branch.
+
+The isolated integration demo captures a real Pytest failure on a small invoice repository, replays it through the repair workflow, and runs public and independent assertions in Docker. The demo uses a scripted proposal to isolate the CI integration from model variability. The live model benchmark is tracked separately.

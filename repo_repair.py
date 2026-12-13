@@ -36,6 +36,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--repo",required=True); p.add_argument("--reference",required=True)
     p.add_argument("--issue",required=True,help="Text file containing issue")
+    p.add_argument("--ci-log", help="Saved failing Pytest output or Python traceback")
     p.add_argument("--public",required=True,help="Operator-authored public regression script")
     p.add_argument("--adversarial",required=True,help="Independent regression script")
     p.add_argument("--output",required=True); p.add_argument("--samples",type=int,default=3)
@@ -54,8 +55,21 @@ def main():
     if public==adversarial: raise SystemExit("Independent test must differ from public test")
     escalation = Router(patch_url=args.escalation_url, patch_model=args.escalation_model, rewrite=args.escalation_rewrite) if args.escalation_url else None
     router = GuidedRouter(escalation=escalation, comparison_fallback=args.comparison_fallback) if args.guided or escalation or args.comparison_fallback else Router()
-    result=run(files,reference,Path(args.issue).read_text(encoding="utf-8"),public,adversarial,router,
-               runner=lambda f,t:container_test(f,t,args.image),embed=onnx_embedder(args.embeddings) if args.embeddings else None,samples=args.samples)
+    issue = Path(args.issue).read_text(encoding="utf-8")
+    options = {
+        "runner": lambda f, t: container_test(f, t, args.image),
+        "embed": onnx_embedder(args.embeddings) if args.embeddings else None,
+        "samples": args.samples,
+    }
+    if args.ci_log:
+        from ci_repair import repair_from_ci
+        log_path = Path(args.ci_log)
+        with log_path.open("rb") as stream:
+            stream.seek(max(0, log_path.stat().st_size - 100_000))
+            log = stream.read().decode("utf-8", errors="replace")
+        result = repair_from_ci(files, reference, log, issue, public, adversarial, router, **options)
+    else:
+        result = run(files, reference, issue, public, adversarial, router, **options)
     result.update({"base_commit":commit,"reference_commit":reference_commit,"model_calls":router.calls})
     Path(args.output).write_text(json.dumps(result,indent=2),encoding="utf-8")
 if __name__=="__main__": main()

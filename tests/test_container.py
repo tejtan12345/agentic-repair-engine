@@ -61,3 +61,40 @@ class Integration(unittest.TestCase):
         self.assertTrue(container_test(result["patch"], script(name, fixture["holdout"])))
         print("QUICKSORT_VERIFIED", len(fixture["public"]), len(ORACLES[name]), len(fixture["holdout"]))
 
+    def test_pytest_failure_to_docker_review(self):
+        import subprocess
+        import sys
+        import tempfile
+        from pathlib import Path
+        from ci_repair import repair_from_ci
+
+        buggy = {"invoice.py": "def total(amount, tax):\n    return amount / tax\n"}
+        fixed = {"invoice.py": "def total(amount, tax):\n    return amount + tax\n"}
+        public = "from invoice import total\nassert total(10,0) == 10"
+        independent = "from invoice import total\nassert total(20,2) == 22"
+        with tempfile.TemporaryDirectory() as working:
+            root = Path(working)
+            (root / "invoice.py").write_text(buggy["invoice.py"], encoding="utf-8")
+            (root / "test_invoice.py").write_text(
+                "from invoice import total\ndef test_total(): assert total(10,0) == 10\n",
+                encoding="utf-8",
+            )
+            failed = subprocess.run([sys.executable, "-m", "pytest", "-q", "--color=no"],
+                                    cwd=root, capture_output=True, text=True, timeout=30)
+            self.assertEqual(failed.returncode, 1, failed.stdout + failed.stderr)
+
+        class ScriptedProposal:
+            def propose_edit(self, issue, files):
+                return fixed
+
+        result = repair_from_ci(buggy, fixed, failed.stdout, "Incorrect invoice totals",
+                                public, independent, ScriptedProposal(), samples=1)
+        self.assertEqual(result["status"], "verified")
+        self.assertTrue(any(row["function"] == "total" for row in result["locations"]))
+        self.assertEqual(result["baseline"], {
+            "reference_public": True, "reference_adversarial": True,
+            "buggy_public": False, "buggy_adversarial": False,
+        })
+        self.assertIn("+    return amount + tax", result["unified_diff"])
+        print("CI_REPAIR_VERIFIED pytest_failed=true docker_verified=true proposal=scripted")
+
