@@ -34,24 +34,26 @@ def main():
                (path.startswith(include) and path.endswith((".py", ".json", ".txt")))}
     rows = []
 
-    def check(files, name, correct=False):
+    def check(files, name, correct=False, diagnostic=None):
         test = f"python_testcases/test_{name}.py"
-        flags = ["-q", "-p", "no:cacheprovider", test] + (["--correct"] if correct else [])
+        flags = ["-q", "--rootdir=/src", "--confcutdir=/src", "-p", "no:cacheprovider", test] + (["--correct"] if correct else [])
         entry = (
-            "import os,sys,pytest\nsys.path.insert(0, '/src/python_testcases')\n"
+            "import os,sys,pytest\nsys.path[:0] = ['/src', '/src/python_testcases']\n"
             "os.chdir('/src')\n"
             f"raise SystemExit(pytest.main({flags!r}))\n"
         )
-        return container_test(files, entry, "repair-quixbugs:pytest")
+        return container_test(files, entry, "repair-quixbugs:pytest", diagnostic=diagnostic)
 
     for name in names[args.shard::args.shards]:
         start = perf_counter()
         path = f"python_programs/{name}.py"
         row = {"case": name, "status": "unsupported", "model_calls": 0}
+        reference_diagnostic = {}
         if path not in fixture:
             row["reason"] = "missing_buggy_source"
-        elif not check(fixture, name, correct=True):
+        elif not check(fixture, name, correct=True, diagnostic=reference_diagnostic):
             row["reason"] = "reference_suite_failed_or_unavailable"
+            row["reference_diagnostic"] = reference_diagnostic
         elif check(fixture, name):
             row["status"] = "abstain"
             row["reason"] = "bug_did_not_reproduce"
