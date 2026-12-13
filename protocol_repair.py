@@ -26,6 +26,15 @@ def missing_length_candidate(files, issue):
                 and isinstance(node.value, ast.Attribute)
                 and isinstance(node.value.value, ast.Name) and node.value.value.id == "self"
             }
+            if len(indexed) > 1:
+                measured = {
+                    node.args[0].attr for node in ast.walk(cls)
+                    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                    and node.func.id == "len" and len(node.args) == 1
+                    and isinstance(node.args[0], ast.Attribute)
+                    and isinstance(node.args[0].value, ast.Name) and node.args[0].value.id == "self"
+                }
+                indexed &= measured
             if len(indexed) != 1:
                 continue
             field = next(iter(indexed))
