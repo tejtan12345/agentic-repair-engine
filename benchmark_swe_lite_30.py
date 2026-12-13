@@ -11,6 +11,7 @@ from time import perf_counter
 from ci_repair import review_diff
 from engine import GuidedRouter, Router, retrieve, validate
 from repo_context import source_context
+from protocol_repair import missing_length_candidate
 
 
 def fetch_repo(repo, base, root):
@@ -99,6 +100,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--improved", action="store_true")
     parser.add_argument("--line-retry", action="store_true")
+    parser.add_argument("--protocol-case")
     parser.add_argument("--shard", type=int, required=True)
     parser.add_argument("--shards", type=int, default=10)
     parser.add_argument("--output", type=Path, required=True)
@@ -107,6 +109,10 @@ def main():
 
     manifest = json.loads(Path("benchmark/swe-lite-30-manifest.json").read_text(encoding="utf-8"))
     dataset = {row["instance_id"]: row for row in load_dataset("princeton-nlp/SWE-bench_Lite", split="test")}
+    if args.protocol_case:
+        manifest = [task for task in manifest if task["instance_id"] == args.protocol_case]
+        if len(manifest) != 1:
+            raise SystemExit("Protocol task must belong to the pinned cohort")
     if args.line_retry:
         retry_ids = set(json.loads(Path("benchmark/swe-lite-retry-ids.json").read_text(encoding="utf-8")))
         manifest = [task for task in manifest if task["instance_id"] in retry_ids]
@@ -136,7 +142,20 @@ def main():
                 expected = {line[6:] for line in row["patch"].splitlines() if line.startswith("+++ b/")}
                 record["top1_file_hit"] = bool(expected & set(list(context)[:1]))
                 record["top3_file_hit"] = bool(expected & set(context))
-                if context:
+                if args.protocol_case:
+                    patch = missing_length_candidate(files, issue)
+                    record["candidate_origin"] = "deterministic_length_protocol"
+                    if patch:
+                        validate(files, patch)
+                        prediction = args.output / f"{instance}.prediction.jsonl"
+                        prediction.write_text(json.dumps({
+                            "instance_id": instance, "model_name_or_path": "length-protocol",
+                            "model_patch": review_diff(files, patch),
+                        }) + "\n", encoding="utf-8")
+                        record["status"] = score_prediction(prediction.resolve(), args.output, instance)
+                    else:
+                        record["reason"] = "no_unique_indexed_backing_field"
+                elif context:
                     targets = {p: files[p] for p in context}
                     if args.line_retry:
                         patch = router.propose_numbered(issue[:7000], targets, None, 0, context=context)
