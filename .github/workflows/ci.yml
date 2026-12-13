@@ -57,7 +57,7 @@ jobs:
   live-model:
     if: github.event_name == 'push' && github.ref == 'refs/heads/verify/compact-repair'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
         with:
@@ -83,14 +83,9 @@ jobs:
           docker run -d --name scoped-escalation-model -p 127.0.0.1:18082:8080 -v "$RUNNER_TEMP/repair-model:/models:ro" ghcr.io/ggml-org/llama.cpp:server -m /models/escalation.gguf --host 0.0.0.0 -c 4096 -np 1 -t 4
           curl -fsS --retry 45 --retry-delay 2 --retry-all-errors http://127.0.0.1:18082/health
           curl -fsS --retry 45 --retry-delay 2 --retry-all-errors http://127.0.0.1:18080/health
-          python benchmark_live.py --cases bitcount gcd quicksort --samples 2 --output benchmark/compact-end-to-end.json
-          python benchmark_live.py --guided --cases bitcount gcd quicksort --samples 3 --output benchmark/guided-end-to-end.json
-          python benchmark_live.py --escalation-url http://127.0.0.1:18082/v1 --cases bitcount gcd quicksort --samples 3 --output benchmark/escalated-end-to-end.json
-          python -c 'import json; from statistics import median; paths=["compact","guided","escalated"]; docs={p:json.load(open(f"benchmark/{p}-end-to-end.json"))["rows"] for p in paths}; print("MATCHED_BENCHMARK",json.dumps({p:{"repaired":sum(r["holdout_all_pass"] is True and r["baseline_public_failed_or_unavailable"] for r in a),"calls":sum(r["model_calls"] for r in a),"median_decision_seconds":median(r["seconds"] for r in a),"median_total_seconds":median(r["wall_seconds"] for r in a),"rows":[{k:r.get(k) for k in ("case","status","model_calls","seconds","wall_seconds","holdout_all_pass","baseline_public_failed_or_unavailable")} for r in a]} for p,a in docs.items()}))'
+          python benchmark_live.py --escalation-url http://127.0.0.1:18082/v1 --escalation-rewrite --cases bitcount gcd quicksort --samples 3 --output benchmark/rewrite-end-to-end.json
+          python -c 'import json; from statistics import median; a=json.load(open("benchmark/rewrite-end-to-end.json"))["rows"]; print("REWRITE_BENCHMARK",json.dumps({"repaired":sum(r["holdout_all_pass"] is True and r["baseline_public_failed_or_unavailable"] for r in a),"calls":sum(r["model_calls"] for r in a),"median_decision_seconds":median(r["seconds"] for r in a),"median_total_seconds":median(r["wall_seconds"] for r in a),"rows":[{k:r.get(k) for k in ("case","status","model_calls","seconds","wall_seconds","holdout_all_pass","trace","patch")} for r in a]}))'
       - uses: actions/upload-artifact@v4
         with:
-          name: matched-live-repair-results
-          path: |
-            benchmark/compact-end-to-end.json
-            benchmark/guided-end-to-end.json
-            benchmark/escalated-end-to-end.json
+          name: rewrite-live-repair-results
+          path: benchmark/rewrite-end-to-end.json

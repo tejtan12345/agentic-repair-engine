@@ -15,6 +15,7 @@ def script(name,cases):
 def run():
     parser=argparse.ArgumentParser()
     parser.add_argument("--cases",nargs="+",default=["bitcount","gcd"])
+    parser.add_argument("--escalation-rewrite", action="store_true")
     parser.add_argument("--escalation-url")
     parser.add_argument("--guided", action="store_true")
     parser.add_argument("--samples",type=int,default=2)
@@ -26,7 +27,7 @@ def run():
         name=f["name"]
         if name not in args.cases: continue
         oracle=ORACLES[name]
-        escalation = Router(patch_url=args.escalation_url) if args.escalation_url else None
+        escalation = Router(patch_url=args.escalation_url, rewrite=args.escalation_rewrite) if args.escalation_url else None
         router = GuidedRouter(escalation=escalation) if args.guided or escalation else Router()
         files={"target.py":f["source"]}
         public=script(name,f["public"])

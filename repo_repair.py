@@ -39,6 +39,7 @@ def main():
     p.add_argument("--public",required=True,help="Operator-authored public regression script")
     p.add_argument("--adversarial",required=True,help="Independent regression script")
     p.add_argument("--output",required=True); p.add_argument("--samples",type=int,default=3)
+    p.add_argument("--escalation-rewrite", action="store_true")
     p.add_argument("--escalation-url", help="Optional stronger OpenAI-compatible endpoint for the last attempt")
     p.add_argument("--escalation-model", help="Model ID served by the escalation endpoint")
     p.add_argument("--guided", action="store_true", help="Try numbered edits after the compact attempt")
@@ -50,7 +51,7 @@ def main():
     public=Path(args.public).read_text(encoding="utf-8")
     adversarial=Path(args.adversarial).read_text(encoding="utf-8")
     if public==adversarial: raise SystemExit("Independent test must differ from public test")
-    escalation = Router(patch_url=args.escalation_url, patch_model=args.escalation_model) if args.escalation_url else None
+    escalation = Router(patch_url=args.escalation_url, patch_model=args.escalation_model, rewrite=args.escalation_rewrite) if args.escalation_url else None
     router = GuidedRouter(escalation=escalation) if args.guided or escalation else Router()
     result=run(files,reference,Path(args.issue).read_text(encoding="utf-8"),public,adversarial,router,
                runner=lambda f,t:container_test(f,t,args.image),embed=onnx_embedder(args.embeddings) if args.embeddings else None,samples=args.samples)
