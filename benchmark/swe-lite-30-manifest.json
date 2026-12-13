@@ -1,0 +1,182 @@
+[
+  {
+    "instance_id": "matplotlib__matplotlib-22711",
+    "repo": "matplotlib/matplotlib",
+    "base_commit": "f670fe78795b18eb1118707721852209cd77ad51",
+    "issue_sha256": "60c46390eeb09af9bdd52dfc1fe70f81de99fafb5eec07a4d94bc153858b46eb"
+  },
+  {
+    "instance_id": "matplotlib__matplotlib-22835",
+    "repo": "matplotlib/matplotlib",
+    "base_commit": "c33557d120eefe3148ebfcf2e758ff2357966000",
+    "issue_sha256": "5f633b51d4b95f87893a9bcd2c0b531415ec0e6326145acfd7cde3af7019570f"
+  },
+  {
+    "instance_id": "matplotlib__matplotlib-23314",
+    "repo": "matplotlib/matplotlib",
+    "base_commit": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+    "issue_sha256": "e724887a3c1acc1c91e3f2fefb8d9e30bafcf58b3d6d1696dc8f57e77fd90cba"
+  },
+  {
+    "instance_id": "matplotlib__matplotlib-24149",
+    "repo": "matplotlib/matplotlib",
+    "base_commit": "af39f1edffcd828f05cfdd04f2e59506bb4a27bc",
+    "issue_sha256": "e45198b3ac6b31622abb846680415a32e52d5ed8fc60c85953b9f0deb461b6af"
+  },
+  {
+    "instance_id": "matplotlib__matplotlib-25079",
+    "repo": "matplotlib/matplotlib",
+    "base_commit": "66f7956984cbfc3647e867c6e5fde889a89c64ef",
+    "issue_sha256": "173709fabb3b658a6f7a5316c829b2f36ddbca1ba15cebd7990c64e99799da44"
+  },
+  {
+    "instance_id": "matplotlib__matplotlib-26011",
+    "repo": "matplotlib/matplotlib",
+    "base_commit": "00afcc0c6d4d2e4390338127f05b8f4fdb4e7087",
+    "issue_sha256": "3458a32b81335fb9fa0d8fb51443fa3f9276f8d67f8805ad5f16d1012f21efad"
+  },
+  {
+    "instance_id": "mwaskom__seaborn-2848",
+    "repo": "mwaskom/seaborn",
+    "base_commit": "94621cef29f80282436d73e8d2c0aa76dab81273",
+    "issue_sha256": "cd082639d3b926a1902ff2477194396f758aa4e5fd3742dbbf9c25190e22a282"
+  },
+  {
+    "instance_id": "mwaskom__seaborn-3010",
+    "repo": "mwaskom/seaborn",
+    "base_commit": "0f5a013e2cf43562deec3b879458e59a73853813",
+    "issue_sha256": "71aa98ceff4d378b09f725df7802741eda6523061adade9ecf6931e23eec7092"
+  },
+  {
+    "instance_id": "mwaskom__seaborn-3190",
+    "repo": "mwaskom/seaborn",
+    "base_commit": "4a9e54962a29c12a8b103d75f838e0e795a6974d",
+    "issue_sha256": "b189f6544bb5121d2266ea261b8dc4ee25a61e1c437f324941be74407bd15981"
+  },
+  {
+    "instance_id": "mwaskom__seaborn-3407",
+    "repo": "mwaskom/seaborn",
+    "base_commit": "515286e02be3e4c0ff2ef4addb34a53c4a676ee4",
+    "issue_sha256": "939310cab884e1dace12dac0bba8576389711bfa3a3c5c79afcc97e8661ef950"
+  },
+  {
+    "instance_id": "pydata__xarray-3364",
+    "repo": "pydata/xarray",
+    "base_commit": "863e49066ca4d61c9adfe62aca3bf21b90e1af8c",
+    "issue_sha256": "e78b63861fd05452bec851896facf0a702c5d8313fc29d27d7b2cc57f0d4776d"
+  },
+  {
+    "instance_id": "pydata__xarray-4094",
+    "repo": "pydata/xarray",
+    "base_commit": "a64cf2d5476e7bbda099b34c40b7be1880dbd39a",
+    "issue_sha256": "4c60cee2e4247fd72e76052ae5938216ea38eca360d5b87d2a006d71bf4a91bc"
+  },
+  {
+    "instance_id": "pydata__xarray-4493",
+    "repo": "pydata/xarray",
+    "base_commit": "a5f53e203c52a7605d5db799864046471115d04f",
+    "issue_sha256": "723ae169b1dc02a4cd019f77a45872d49fe9163bda914d5ee20c65b14a42dc1b"
+  },
+  {
+    "instance_id": "pydata__xarray-5131",
+    "repo": "pydata/xarray",
+    "base_commit": "e56905889c836c736152b11a7e6117a229715975",
+    "issue_sha256": "56e565a668b384a27890734ec3f34100c0aa4300164152631f37379d1508ba31"
+  },
+  {
+    "instance_id": "scikit-learn__scikit-learn-10508",
+    "repo": "scikit-learn/scikit-learn",
+    "base_commit": "c753b77ac49e72ebc0fe5e3c2369fe628f975017",
+    "issue_sha256": "78a56f2b40bed531f50fce13f4a877943b003df526983ca62afcfae8cfe3e94f"
+  },
+  {
+    "instance_id": "scikit-learn__scikit-learn-11040",
+    "repo": "scikit-learn/scikit-learn",
+    "base_commit": "96a02f3934952d486589dddd3f00b40d5a5ab5f2",
+    "issue_sha256": "579ad8e224f9138de8b94e75bf84b8d5f07120c852819c677960ff853eccd050"
+  },
+  {
+    "instance_id": "scikit-learn__scikit-learn-13142",
+    "repo": "scikit-learn/scikit-learn",
+    "base_commit": "1c8668b0a021832386470ddf740d834e02c66f69",
+    "issue_sha256": "09d29f40006ebbae91aeab363c05beda6131a0d3ddee55d1d9581619e065d6d1"
+  },
+  {
+    "instance_id": "scikit-learn__scikit-learn-13439",
+    "repo": "scikit-learn/scikit-learn",
+    "base_commit": "a62775e99f2a5ea3d51db7160fad783f6cd8a4c5",
+    "issue_sha256": "bcdb7c064b7370929b2d8b37e9b35008d95bc4050e49372d9f13723e13f8baa4"
+  },
+  {
+    "instance_id": "scikit-learn__scikit-learn-14983",
+    "repo": "scikit-learn/scikit-learn",
+    "base_commit": "06632c0d185128a53c57ccc73b25b6408e90bb89",
+    "issue_sha256": "ca3d0c700c131e4b74bc7b9370f8e9c38093b25298dc682251e7c5185877f222"
+  },
+  {
+    "instance_id": "scikit-learn__scikit-learn-25570",
+    "repo": "scikit-learn/scikit-learn",
+    "base_commit": "cd25abee0ad0ac95225d4a9be8948eff69f49690",
+    "issue_sha256": "0323e47ba4ba20a78b8251fd152f12f641662c29cc3f0782bf296ad9ae1198df"
+  },
+  {
+    "instance_id": "sympy__sympy-11400",
+    "repo": "sympy/sympy",
+    "base_commit": "8dcb12a6cf500e8738d6729ab954a261758f49ca",
+    "issue_sha256": "9a6712a007b41d41abe78419009d90f8932c9da7aa39d92a8a6fe0213be02c50"
+  },
+  {
+    "instance_id": "sympy__sympy-11870",
+    "repo": "sympy/sympy",
+    "base_commit": "5c2e1f96a7ff562d4a778f4ca9ffc9c81557197e",
+    "issue_sha256": "559f1e7d329bbc903cd42306487b188cec045fd9713b3523783a2dfbb4fcd697"
+  },
+  {
+    "instance_id": "sympy__sympy-11897",
+    "repo": "sympy/sympy",
+    "base_commit": "e2918c1205c47345eb73c9be68b14c0f15fdeb17",
+    "issue_sha256": "e4e755e5772aeae55a3939913d9ba1981f4fd13c4940cf646846626cd19cc0d5"
+  },
+  {
+    "instance_id": "sympy__sympy-12236",
+    "repo": "sympy/sympy",
+    "base_commit": "d60497958f6dea7f5e25bc41e9107a6a63694d01",
+    "issue_sha256": "d29915a1ab11847c64bf83e4ea389c3b68fd2030fde3d7cfb03dafffbf99d08e"
+  },
+  {
+    "instance_id": "sympy__sympy-12419",
+    "repo": "sympy/sympy",
+    "base_commit": "479939f8c65c8c2908bbedc959549a257a7c0b0b",
+    "issue_sha256": "48b311ac971aa2fe020b8dd89cd7d2aac3278d4b668921c6b07a29cb914ed4a5"
+  },
+  {
+    "instance_id": "sympy__sympy-12454",
+    "repo": "sympy/sympy",
+    "base_commit": "d3fcdb72bfcbb560eb45264ac1c03f359436edef",
+    "issue_sha256": "4c91e9e270f43ad1dbf54d901410335356d3a309fbe5070958e3e7c5bad12935"
+  },
+  {
+    "instance_id": "sympy__sympy-12481",
+    "repo": "sympy/sympy",
+    "base_commit": "c807dfe7569692cad24f02a08477b70c1679a4dd",
+    "issue_sha256": "5be18855c5c93b9af1ad839da500cb74d1bb38ff8e1f93340baedcd8df0249cc"
+  },
+  {
+    "instance_id": "sympy__sympy-13031",
+    "repo": "sympy/sympy",
+    "base_commit": "2dfa7457f20ee187fbb09b5b6a1631da4458388c",
+    "issue_sha256": "5d95a063a1ada8b9273255940d122605d87ea3ab2aa27f524725442be780b5c6"
+  },
+  {
+    "instance_id": "sympy__sympy-13043",
+    "repo": "sympy/sympy",
+    "base_commit": "a3389a25ec84d36f5cf04a4f2562d820f131db64",
+    "issue_sha256": "41e0aa49903a45e6a77b169340eae8bbaef96dd393b96016c4c11239e6f77ec7"
+  },
+  {
+    "instance_id": "sympy__sympy-13177",
+    "repo": "sympy/sympy",
+    "base_commit": "662cfb818e865f580e18b59efbb3540c34232beb",
+    "issue_sha256": "87606cc9637d96389f734158730fbac91b86b9eb28ea313993d59d333ee8b3d7"
+  }
+]

@@ -49,7 +49,7 @@ class Router:
         self.patch_url = patch_url
         self.patch_model = patch_model
         self.rewrite = rewrite
-    def propose_edit(self, issue, files):
+    def propose_edit(self, issue, files, *, context=None):
         """Try a small source edit and combine diagnosis with the first repair call."""
         self.calls += 1
         base = self.patch_url or os.getenv("PATCH_MODEL_URL", os.getenv("MODEL_URL", "http://127.0.0.1:8080/v1"))
@@ -83,7 +83,7 @@ class Router:
             "model": model,
             "messages": [
                 {"role": "system", "content": instruction},
-                {"role": "user", "content": json.dumps({"issue": issue, "files": files})},
+                {"role": "user", "content": json.dumps({"issue": issue, "files": files if context is None else context})},
             ],
             "temperature": 0,
             "max_tokens": 256,
