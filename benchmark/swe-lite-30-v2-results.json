@@ -1,0 +1,444 @@
+{
+  "run_id": 49072000394,
+  "resolved": 0,
+  "unresolved": 2,
+  "abstained": 28,
+  "changed_file_top1": 12,
+  "changed_file_top3": 20,
+  "median_wall_seconds": 152.1220764525,
+  "rows": [
+    {
+      "instance_id": "matplotlib__matplotlib-22711",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "lib/matplotlib/widgets.py",
+        "lib/matplotlib/category.py",
+        "lib/matplotlib/transforms.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "unapproved path or content",
+      "wall_seconds": 112.58654128700002
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-22835",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "lib/matplotlib/artist.py",
+        "lib/matplotlib/colors.py",
+        "lib/matplotlib/colorbar.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 158.49724399000002
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-23314",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/gridspec.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 66.54401606300007
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-24149",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "lib/matplotlib/__init__.py",
+        "lib/matplotlib/cbook/__init__.py",
+        "lib/mpl_toolkits/mplot3d/axes3d.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 174.63824465300007
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25079",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "lib/matplotlib/lines.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/backends/backend_pgf.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "ValueError",
+      "detail": "unapproved path or content",
+      "wall_seconds": 109.527696138
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-26011",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "lib/matplotlib/axes/_base.py",
+        "lib/matplotlib/axis.py",
+        "lib/matplotlib/cbook.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 79.08696003399999
+    },
+    {
+      "instance_id": "mwaskom__seaborn-2848",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "seaborn/axisgrid.py",
+        "seaborn/matrix.py",
+        "seaborn/categorical.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 170.823720282
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3010",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "seaborn/_core/plot.py",
+        "seaborn/_stats/regression.py",
+        "seaborn/_core/groupby.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 171.08003296599998
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3190",
+      "status": "unresolved",
+      "model_calls": 1,
+      "files_shown": [
+        "seaborn/_core/plot.py",
+        "seaborn/_core/scales.py",
+        "seaborn/_core/properties.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "wall_seconds": 139.58238720399999
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3407",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "seaborn/axisgrid.py",
+        "seaborn/_core/data.py",
+        "seaborn/_core/groupby.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 166.41603566099997
+    },
+    {
+      "instance_id": "pydata__xarray-3364",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "xarray/core/concat.py",
+        "xarray/core/variable.py",
+        "xarray/core/combine.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 113.698737746
+    },
+    {
+      "instance_id": "pydata__xarray-4094",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "xarray/util/print_versions.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/dataset.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 133.01400508400002
+    },
+    {
+      "instance_id": "pydata__xarray-4493",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "xarray/core/dataarray.py",
+        "xarray/core/variable.py",
+        "xarray/core/dataset.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 171.11487023900008
+    },
+    {
+      "instance_id": "pydata__xarray-5131",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "xarray/core/common.py",
+        "xarray/core/formatting.py",
+        "xarray/core/resample.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 171.78623648199994
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-10508",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/preprocessing/label.py",
+        "sklearn/preprocessing/data.py",
+        "sklearn/neighbors/nearest_centroid.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 79.733724844
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-11040",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/neighbors/unsupervised.py",
+        "sklearn/neighbors/base.py",
+        "sklearn/neighbors/approximate.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 98.82454286000004
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-13142",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/mixture/gaussian_mixture.py",
+        "sklearn/mixture/base.py",
+        "sklearn/utils/estimator_checks.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 172.61402832200002
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-13439",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/pipeline.py",
+        "sklearn/feature_selection/univariate_selection.py",
+        "sklearn/utils/_show_versions.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 173.93237335699996
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-14983",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/model_selection/_split.py",
+        "sklearn/model_selection/__init__.py",
+        "sklearn/utils/_show_versions.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 172.36859636199998
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-25570",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/pipeline.py",
+        "sklearn/compose/_column_transformer.py",
+        "sklearn/utils/_set_output.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 173.017103841
+    },
+    {
+      "instance_id": "sympy__sympy-11400",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/functions/elementary/trigonometric.py",
+        "sympy/functions/special/spherical_harmonics.py",
+        "sympy/integrals/manualintegrate.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "ValueError",
+      "detail": "invalid edit target",
+      "wall_seconds": 145.746908915
+    },
+    {
+      "instance_id": "sympy__sympy-11870",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/simplify/trigsimp.py",
+        "sympy/integrals/prde.py",
+        "sympy/integrals/transforms.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 175.68377042599997
+    },
+    {
+      "instance_id": "sympy__sympy-11897",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/printing/latex.py",
+        "sympy/interactive/printing.py",
+        "sympy/interactive/session.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 109.50087025000005
+    },
+    {
+      "instance_id": "sympy__sympy-12236",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/interactive/session.py",
+        "sympy/integrals/risch.py",
+        "sympy/core/relational.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 177.85197222700003
+    },
+    {
+      "instance_id": "sympy__sympy-12419",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/assumptions/ask.py",
+        "sympy/matrices/matrices.py",
+        "sympy/concrete/summations.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 104.64243637100003
+    },
+    {
+      "instance_id": "sympy__sympy-12454",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/matrices/matrices.py",
+        "sympy/matrices/dense.py",
+        "sympy/matrices/expressions/matexpr.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "unapproved path or content",
+      "wall_seconds": 76.20200166000001
+    },
+    {
+      "instance_id": "sympy__sympy-12481",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/combinatorics/permutations.py",
+        "sympy/combinatorics/polyhedron.py",
+        "sympy/combinatorics/perm_groups.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 178.34757286600006
+    },
+    {
+      "instance_id": "sympy__sympy-13031",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/matrices/common.py",
+        "sympy/matrices/dense.py",
+        "sympy/tensor/array/dense_ndim_array.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 178.42942342800006
+    },
+    {
+      "instance_id": "sympy__sympy-13043",
+      "status": "unresolved",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/integrals/intpoly.py",
+        "sympy/core/compatibility.py",
+        "sympy/solvers/deutils.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "wall_seconds": 130.19986210799993
+    },
+    {
+      "instance_id": "sympy__sympy-13177",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/core/mod.py",
+        "sympy/core/power.py",
+        "sympy/assumptions/refine.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "detail": "missing or ambiguous source span",
+      "wall_seconds": 119.63694606499996
+    }
+  ]
+}

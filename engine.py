@@ -44,11 +44,13 @@ def retrieve(files, query, k=8, embed=None):
     return lexical[:k]
 
 class Router:
-    def __init__(self, *, patch_url=None, patch_model=None, rewrite=False):
+    def __init__(self, *, patch_url=None, patch_model=None, rewrite=False, compact_timeout=45, compact_tokens=256):
         self.calls = 0
         self.patch_url = patch_url
         self.patch_model = patch_model
         self.rewrite = rewrite
+        self.compact_timeout = compact_timeout
+        self.compact_tokens = compact_tokens
     def propose_edit(self, issue, files, *, context=None):
         """Try a small source edit and combine diagnosis with the first repair call."""
         self.calls += 1
@@ -86,7 +88,7 @@ class Router:
                 {"role": "user", "content": json.dumps({"issue": issue, "files": files if context is None else context})},
             ],
             "temperature": 0,
-            "max_tokens": 256,
+            "max_tokens": self.compact_tokens,
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {"name": "source_edits", "strict": True, "schema": edit_schema},
@@ -96,7 +98,7 @@ class Router:
             base.rstrip("/") + "/chat/completions", json.dumps(data).encode(),
             {"Content-Type": "application/json", "Authorization": "Bearer " + os.getenv("MODEL_KEY", "local")},
         )
-        with urlopen(req, timeout=45) as reply:
+        with urlopen(req, timeout=self.compact_timeout) as reply:
             response = json.load(reply)["choices"][0]["message"]["content"]
         return apply_edits(files, json.loads(response))
 
@@ -162,10 +164,11 @@ class Router:
 class GuidedRouter(Router):
     """Use numbered edits and bounded feedback from deterministic checks."""
 
-    def __init__(self, *, escalation=None, comparison_fallback=False):
-        super().__init__()
+    def __init__(self, *, escalation=None, comparison_fallback=False, protocol_fallback=False, **router_options):
+        super().__init__(**router_options)
         self.escalation = escalation
         self.comparison_fallback = comparison_fallback
+        self.protocol_fallback = protocol_fallback
 
     def propose_escalation(self, issue, files, feedback):
         self.calls += 1
@@ -174,7 +177,7 @@ class GuidedRouter(Router):
             return self.escalation.propose_rewrite(context, files)
         return self.escalation.propose_edit(context, files)
 
-    def propose_numbered(self, issue, files, feedback, attempt):
+    def propose_numbered(self, issue, files, feedback, attempt, *, context=None):
         self.calls += 1
         paths = sorted(files)
         properties = {
@@ -190,7 +193,7 @@ class GuidedRouter(Router):
                 "required": list(properties), "properties": properties,
             }}},
         }
-        numbered = {
+        numbered = context or {
             path: "\n".join(f"{i}: {line}" for i, line in enumerate(source.splitlines(), 1))
             for path, source in files.items()
         }
@@ -211,7 +214,7 @@ class GuidedRouter(Router):
             ],
             "temperature": 0 if attempt == 0 else 0.25,
             "seed": attempt,
-            "max_tokens": 256,
+            "max_tokens": self.compact_tokens,
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {"name": "numbered_edits", "strict": True, "schema": schema},
@@ -222,7 +225,7 @@ class GuidedRouter(Router):
             base.rstrip("/") + "/chat/completions", json.dumps(payload).encode(),
             {"Content-Type": "application/json", "Authorization": "Bearer " + os.getenv("MODEL_KEY", "local")},
         )
-        with urlopen(request, timeout=45) as reply:
+        with urlopen(request, timeout=self.compact_timeout) as reply:
             response = json.load(reply)["choices"][0]["message"]["content"]
         return apply_numbered_edits(files, json.loads(response))
 
@@ -266,7 +269,11 @@ def validate(files, patch):
     if not isinstance(patch,dict) or not 1 <= len(patch) <= 5: raise ValueError("patch size")
     result = dict(files)
     for path, replacement in patch.items():
-        if path not in files or not path.endswith(".py") or not isinstance(replacement,str) or len(replacement)>50000:
+        if path not in files or not path.endswith(".py") or not isinstance(replacement, str):
+            raise ValueError("unapproved path or content")
+        # Compact edits are stored as complete replacements even for a large original file.
+        budget = max(50000, len(files[path]) + 5120)
+        if len(replacement) > budget:
             raise ValueError("unapproved path or content")
         if any(part in ("tests","test",".github") for part in Path(path).parts) or Path(path).name.startswith("test_") or Path(path).name.endswith("_test.py") or ".." in Path(path).parts or Path(path).is_absolute() or path in ("_repair_verify.py","conftest.py"):
             raise ValueError("protected path")
@@ -383,6 +390,15 @@ def repair(files, issue, verify, router, samples=3, embed=None, patch_policy=Non
         except Exception as exc:
             trace.append({"rejected": type(exc).__name__})
         return None
+
+    if getattr(router, "protocol_fallback", False):
+        from protocol_repair import missing_length_candidate
+        candidate = missing_length_candidate(evidence, issue)
+        if candidate is not None:
+            accepted = evaluate(candidate)
+            trace[-1]["stage"] = "length_protocol_fallback"
+            if accepted:
+                return result(accepted[2])
 
     guided = getattr(router, "propose_numbered", None)
     if callable(guided) and evidence:

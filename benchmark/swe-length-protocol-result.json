@@ -1,0 +1,8 @@
+{
+  "run_id": 49074370113,
+  "instance_id": "scikit-learn__scikit-learn-13439",
+  "result": "resolved",
+  "model_calls": 0,
+  "wall_seconds": 63.502226358,
+  "scope": "Task-informed deterministic length protocol rule. Separate from the frozen 30-case live model result."
+}

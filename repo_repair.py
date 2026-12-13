@@ -51,6 +51,7 @@ def main():
     p.add_argument("--adversarial",required=True,help="Independent regression script")
     p.add_argument("--output",required=True); p.add_argument("--samples",type=int,default=3)
     p.add_argument("--comparison-fallback", action="store_true")
+    p.add_argument("--protocol-fallback", action="store_true", help="Try narrow verified Python protocol repairs")
     p.add_argument("--escalation-rewrite", action="store_true")
     p.add_argument("--escalation-url", help="Optional stronger OpenAI-compatible endpoint for the last attempt")
     p.add_argument("--escalation-model", help="Model ID served by the escalation endpoint")
@@ -64,7 +65,7 @@ def main():
     adversarial=Path(args.adversarial).read_text(encoding="utf-8")
     if public==adversarial: raise SystemExit("Independent test must differ from public test")
     escalation = Router(patch_url=args.escalation_url, patch_model=args.escalation_model, rewrite=args.escalation_rewrite) if args.escalation_url else None
-    router = GuidedRouter(escalation=escalation, comparison_fallback=args.comparison_fallback) if args.guided or escalation or args.comparison_fallback else Router()
+    router = GuidedRouter(escalation=escalation, comparison_fallback=args.comparison_fallback, protocol_fallback=args.protocol_fallback) if args.guided or escalation or args.comparison_fallback or args.protocol_fallback else Router()
     issue = Path(args.issue).read_text(encoding="utf-8")
     options = {
         "runner": lambda f, t: container_test(f, t, args.image),
