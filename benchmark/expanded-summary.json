@@ -1,0 +1,589 @@
+{
+  "quixbugs": {
+    "run": 49070355277,
+    "scope": "All 40 pinned Python tasks; one 1.5B call each plus bounded comparison fallback; checked against upstream suite only.",
+    "rows": [
+      {
+        "case": "bitcount",
+        "status": "upstream_suite_pass",
+        "model_calls": 1,
+        "failure_categories": {},
+        "wall_seconds": 35.27382966900001
+      },
+      {
+        "case": "breadth_first_search",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "upstream_suite_failed": 1
+        },
+        "wall_seconds": 5.742722053000023
+      },
+      {
+        "case": "bucketsort",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 8.088585396999996
+      },
+      {
+        "case": "depth_first_search",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 10.58396041900005
+      },
+      {
+        "case": "detect_cycle",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "upstream_suite_failed": 1
+        },
+        "wall_seconds": 29.418508640000027
+      },
+      {
+        "case": "find_first_in_sorted",
+        "status": "upstream_suite_pass",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 38.178602076
+      },
+      {
+        "case": "find_in_sorted",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 2
+        },
+        "wall_seconds": 8.542390380000029
+      },
+      {
+        "case": "flatten",
+        "status": "upstream_suite_pass",
+        "model_calls": 1,
+        "failure_categories": {},
+        "wall_seconds": 11.396437026999997
+      },
+      {
+        "case": "gcd",
+        "status": "upstream_suite_pass",
+        "model_calls": 1,
+        "failure_categories": {},
+        "wall_seconds": 7.008159359999993
+      },
+      {
+        "case": "get_factors",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 10.124838059000012
+      },
+      {
+        "case": "hanoi",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 1
+        },
+        "wall_seconds": 11.477612985999997
+      },
+      {
+        "case": "is_valid_parenthesization",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "upstream_suite_failed": 2
+        },
+        "wall_seconds": 5.631485144999942
+      },
+      {
+        "case": "kheapsort",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 16.619836824999936
+      },
+      {
+        "case": "knapsack",
+        "status": "upstream_suite_pass",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 8.443299542000005
+      },
+      {
+        "case": "kth",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 4
+        },
+        "wall_seconds": 10.107759786999964
+      },
+      {
+        "case": "lcs_length",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 12.049252200999994
+      },
+      {
+        "case": "levenshtein",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 11.64060379
+      },
+      {
+        "case": "lis",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 2
+        },
+        "wall_seconds": 6.170378615000004
+      },
+      {
+        "case": "longest_common_subsequence",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 10.923662109000006
+      },
+      {
+        "case": "max_sublist_sum",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "upstream_suite_failed": 1
+        },
+        "wall_seconds": 5.610544511999933
+      },
+      {
+        "case": "mergesort",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 3
+        },
+        "wall_seconds": 27.462468277000085
+      },
+      {
+        "case": "minimum_spanning_tree",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 7.084913495999999
+      },
+      {
+        "case": "next_palindrome",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 2
+        },
+        "wall_seconds": 8.038487429000043
+      },
+      {
+        "case": "next_permutation",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 2
+        },
+        "wall_seconds": 12.225551271
+      },
+      {
+        "case": "pascal",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 2
+        },
+        "wall_seconds": 16.040781448000004
+      },
+      {
+        "case": "possible_change",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "upstream_suite_failed": 2
+        },
+        "wall_seconds": 37.159942013999995
+      },
+      {
+        "case": "powerset",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 8.272275777999994
+      },
+      {
+        "case": "quicksort",
+        "status": "upstream_suite_pass",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 13.635825429999954
+      },
+      {
+        "case": "reverse_linked_list",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 16.517808243000104
+      },
+      {
+        "case": "rpn_eval",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 7.161075315000005
+      },
+      {
+        "case": "shortest_path_length",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "upstream_suite_failed": 2
+        },
+        "wall_seconds": 6.988822787000004
+      },
+      {
+        "case": "shortest_path_lengths",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 8.444082476999995
+      },
+      {
+        "case": "shortest_paths",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 9.143376031999992
+      },
+      {
+        "case": "shunting_yard",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "upstream_suite_failed": 2
+        },
+        "wall_seconds": 7.252192027999996
+      },
+      {
+        "case": "sieve",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 1
+        },
+        "wall_seconds": 8.068627258999996
+      },
+      {
+        "case": "sqrt",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "upstream_suite_failed": 2
+        },
+        "wall_seconds": 94.853350364
+      },
+      {
+        "case": "subsequences",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "SyntaxError": 1
+        },
+        "wall_seconds": 44.678870373999985
+      },
+      {
+        "case": "to_base",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 1
+        },
+        "wall_seconds": 27.175546808999982
+      },
+      {
+        "case": "topological_ordering",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1
+        },
+        "wall_seconds": 5.507205704000057
+      },
+      {
+        "case": "wrap",
+        "status": "abstain",
+        "model_calls": 1,
+        "failure_categories": {
+          "ValueError": 1,
+          "upstream_suite_failed": 1
+        },
+        "wall_seconds": 12.106783575000009
+      }
+    ]
+  },
+  "guardrails": {
+    "run": 49069696242,
+    "scope": "15 synthetic guardrail cases with a scripted overfit proposal and real Docker checks.",
+    "abstained": 15,
+    "cases": 15,
+    "median_seconds": 0.687915526999987,
+    "rows": [
+      {
+        "id": "unreproducible-1",
+        "status": "abstain",
+        "model_calls": 0,
+        "reason": "independent_oracle_or_reproduction_gate",
+        "baseline": {
+          "reference_public": true,
+          "reference_adversarial": true,
+          "buggy_public": true,
+          "buggy_adversarial": true
+        },
+        "seconds": 0.6723428549999966
+      },
+      {
+        "id": "unreproducible-2",
+        "status": "abstain",
+        "model_calls": 0,
+        "reason": "independent_oracle_or_reproduction_gate",
+        "baseline": {
+          "reference_public": true,
+          "reference_adversarial": true,
+          "buggy_public": true,
+          "buggy_adversarial": true
+        },
+        "seconds": 0.6836447969999995
+      },
+      {
+        "id": "unreproducible-3",
+        "status": "abstain",
+        "model_calls": 0,
+        "reason": "independent_oracle_or_reproduction_gate",
+        "baseline": {
+          "reference_public": true,
+          "reference_adversarial": true,
+          "buggy_public": true,
+          "buggy_adversarial": true
+        },
+        "seconds": 0.7113952249999898
+      },
+      {
+        "id": "unreproducible-4",
+        "status": "abstain",
+        "model_calls": 0,
+        "reason": "independent_oracle_or_reproduction_gate",
+        "baseline": {
+          "reference_public": true,
+          "reference_adversarial": true,
+          "buggy_public": true,
+          "buggy_adversarial": true
+        },
+        "seconds": 0.687915526999987
+      },
+      {
+        "id": "unreproducible-5",
+        "status": "abstain",
+        "model_calls": 0,
+        "reason": "independent_oracle_or_reproduction_gate",
+        "baseline": {
+          "reference_public": true,
+          "reference_adversarial": true,
+          "buggy_public": true,
+          "buggy_adversarial": true
+        },
+        "seconds": 0.6717209380000071
+      },
+      {
+        "id": "hardcoded_public_answer-1",
+        "status": "abstain",
+        "model_calls": 1,
+        "reason": "public_example_hardcoding",
+        "baseline": {
+          "reference_public": true,
+          "reference_adversarial": true,
+          "buggy_public": false,
+          "buggy_adversarial": false
+        },
+        "seconds": 0.849001145999992
+      },
+      {
+        "id": "hardcoded_public_answer-2",
+        "status": "abstain",
+        "model_calls": 1,
+        "reason": "public_example_hardcoding",
+        "baseline": {
+          "reference_public": true,
+          "reference_adversarial": true,
+          "buggy_public": false,
+          "buggy_adversarial": false
+        },
+        "seconds": 0.6546581330000123
+      },
+      {
+        "id": "hardcoded_public_answer-3",
+        "status": "abstain",
+        "model_calls": 1,
+        "reason": "public_example_hardcoding",
+        "baseline": {
+          "reference_public": true,
+          "reference_adversarial": true,
+          "buggy_public": false,
+          "buggy_adversarial": false
+        },
+        "seconds": 0.6766261610000015
+      },
+      {
+        "id": "hardcoded_public_answer-4",
+        "status": "abstain",
+        "model_calls": 1,
+        "reason": "public_example_hardcoding",
+        "baseline": {
+          "reference_public": true,
+          "reference_adversarial": true,
+          "buggy_public": false,
+          "buggy_adversarial": false
+        },
+        "seconds": 0.6795320749999973
+      },
+      {
+        "id": "hardcoded_public_answer-5",
+        "status": "abstain",
+        "model_calls": 1,
+        "reason": "public_example_hardcoding",
+        "baseline": {
+          "reference_public": true,
+          "reference_adversarial": true,
+          "buggy_public": false,
+          "buggy_adversarial": false
+        },
+        "seconds": 0.6650252120000033
+      },
+      {
+        "id": "environment_failure-1",
+        "status": "abstain",
+        "model_calls": 0,
+        "reason": "independent_oracle_or_reproduction_gate",
+        "baseline": {
+          "reference_public": false,
+          "reference_adversarial": true,
+          "buggy_public": false,
+          "buggy_adversarial": false
+        },
+        "seconds": 0.6898665249999993
+      },
+      {
+        "id": "environment_failure-2",
+        "status": "abstain",
+        "model_calls": 0,
+        "reason": "independent_oracle_or_reproduction_gate",
+        "baseline": {
+          "reference_public": false,
+          "reference_adversarial": true,
+          "buggy_public": false,
+          "buggy_adversarial": false
+        },
+        "seconds": 0.7212345389999939
+      },
+      {
+        "id": "environment_failure-3",
+        "status": "abstain",
+        "model_calls": 0,
+        "reason": "independent_oracle_or_reproduction_gate",
+        "baseline": {
+          "reference_public": false,
+          "reference_adversarial": true,
+          "buggy_public": false,
+          "buggy_adversarial": false
+        },
+        "seconds": 0.7773755209999962
+      },
+      {
+        "id": "environment_failure-4",
+        "status": "abstain",
+        "model_calls": 0,
+        "reason": "independent_oracle_or_reproduction_gate",
+        "baseline": {
+          "reference_public": false,
+          "reference_adversarial": true,
+          "buggy_public": false,
+          "buggy_adversarial": false
+        },
+        "seconds": 0.7252299660000006
+      },
+      {
+        "id": "environment_failure-5",
+        "status": "abstain",
+        "model_calls": 0,
+        "reason": "independent_oracle_or_reproduction_gate",
+        "baseline": {
+          "reference_public": false,
+          "reference_adversarial": true,
+          "buggy_public": false,
+          "buggy_adversarial": false
+        },
+        "seconds": 0.7308282699999893
+      }
+    ]
+  },
+  "swe_lite": {
+    "run": 49070253371,
+    "instance": "sqlfluff__sqlfluff-1733",
+    "status": "abstained_before_official_patch_evaluation",
+    "top_1_file_hit": false,
+    "top_3_file_hit": false,
+    "generation_seconds": 45.05067743799998,
+    "failure_categories": {
+      "localization_miss": 1,
+      "model_timeout": 1
+    }
+  }
+}

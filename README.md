@@ -151,3 +151,13 @@ Run **python demo_ci_repair.py** with Docker for a scripted, verified review rep
 The static hardcoding check matches newly added input-equality branches returning literal answers from simple public assertions. More complex test overfitting can evade this heuristic, so independent tests remain the acceptance gate. Run **python benchmark_traps.py** for five cases in each of three guardrail categories. [Synthetic fallback raw results](benchmark/synthetic-1000.json).
 
 Resume wording supported by earlier evidence: built a Python CI repair assistant with traceback localization, bounded model escalation, and isolated regression verification. Repaired three scoped algorithm bugs in five model calls. The 68.95 s to 13.58 s improvement refers to quicksort alone. The 1,000-case synthetic run measured only deterministic comparison fallback.
+
+## Expanded benchmark results
+
+| Evaluation | Actual result | Evidence |
+|---|---|---|
+| Full QuixBugs Python | 6/40 passed the upstream suite, 34 abstained, 40 live model calls, 10.35 s median per task | [Eight-shard run](https://github.com/tejtan12345/agentic-repair-engine/actions/runs/49070355277) |
+| Guardrail traps | 15/15 abstained, five public-answer branches rejected and ten stopped before generation | [Docker run and review artifact](https://github.com/tejtan12345/agentic-repair-engine/actions/runs/49069696242) |
+| SWE-bench Lite SQLFluff pilot | One attempt. Relevant file outside top three and model timed out. No candidate was evaluated by the official harness. | [Pilot](https://github.com/tejtan12345/agentic-repair-engine/actions/runs/49070253371) |
+
+The 40-task score uses one live 1.5B call per bug and permits bounded comparison edits. It checks the upstream suite and does not measure independent held-out accuracy. QuixBugs trace failure categories are candidate events and can occur more than once per bug. The 30-task SWE-bench Lite evaluation and the matched original-engine comparison remain open. [Per-case summary](benchmark/expanded-summary.json)
