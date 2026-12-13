@@ -1,0 +1,433 @@
+{
+  "run_id": 49071382902,
+  "scope": "Curated SWE-bench Lite test subset of 30 ordinary correctness issues from five repositories. One Qwen2.5-Coder-1.5B compact edit attempt per issue.",
+  "resolved": 0,
+  "abstained": 29,
+  "unresolved": 1,
+  "official_evaluation_errors": 0,
+  "model_calls": 30,
+  "top1_changed_file_hit": 6,
+  "top3_changed_file_hit": 9,
+  "median_wall_seconds": 46.486874842999995,
+  "rows": [
+    {
+      "instance_id": "matplotlib__matplotlib-22711",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "lib/matplotlib/category.py",
+        "lib/matplotlib/_afm.py",
+        "lib/matplotlib/_fontconfig_pattern.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 48.285849563
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-22835",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "tutorials/colors/colormapnorms.py",
+        "tutorials/colors/colorbar_only.py",
+        "tutorials/introductory/quick_start.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 48.57471319799993
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-23314",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "tutorials/intermediate/tight_layout_guide.py",
+        "tutorials/intermediate/arranging_axes.py",
+        "tutorials/introductory/pyplot.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "ValueError",
+      "wall_seconds": 22.845301270999997
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-24149",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "lib/matplotlib/tri/triplot.py",
+        "tutorials/advanced/path_tutorial.py",
+        "lib/mpl_toolkits/axes_grid1/anchored_artists.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 48.80120422499999
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25079",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "tutorials/introductory/customizing.py",
+        "tutorials/introductory/quick_start.py",
+        "lib/matplotlib/cm.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 48.612572882999984
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-26011",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "galleries/users_explain/axes/constrainedlayout_guide.py",
+        "galleries/users_explain/artists/transforms_tutorial.py",
+        "galleries/users_explain/axes/autoscale.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 48.716717810000006
+    },
+    {
+      "instance_id": "mwaskom__seaborn-2848",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "seaborn/relational.py",
+        "seaborn/_docstrings.py",
+        "seaborn/regression.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "ValueError",
+      "wall_seconds": 19.267005581999996
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3010",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "seaborn/_stats/regression.py",
+        "seaborn/_core/groupby.py",
+        "seaborn/_core/moves.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 45.733544002
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3190",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "seaborn/_core/scales.py",
+        "seaborn/_core/properties.py",
+        "seaborn/_core/moves.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "wall_seconds": 37.961480097000006
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3407",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "seaborn/_core/groupby.py",
+        "seaborn/_core/data.py",
+        "seaborn/matrix.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 45.624118736999975
+    },
+    {
+      "instance_id": "pydata__xarray-3364",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "xarray/core/combine.py",
+        "xarray/core/concat.py",
+        "xarray/backends/api.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 45.730393005999986
+    },
+    {
+      "instance_id": "pydata__xarray-4094",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "xarray/util/print_versions.py",
+        "doc/conf.py",
+        "ci/min_deps_check.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 45.67211015600003
+    },
+    {
+      "instance_id": "pydata__xarray-4493",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "asv_bench/benchmarks/dataset_io.py",
+        "xarray/core/parallel.py",
+        "xarray/core/alignment.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "ValueError",
+      "wall_seconds": 23.853510563
+    },
+    {
+      "instance_id": "pydata__xarray-5131",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "xarray/core/formatting.py",
+        "xarray/core/resample.py",
+        "xarray/coding/times.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "ValueError",
+      "wall_seconds": 44.547211387999994
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-10508",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/preprocessing/label.py",
+        "sklearn/utils/class_weight.py",
+        "sklearn/datasets/svmlight_format.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "ValueError",
+      "wall_seconds": 40.12699880400004
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-11040",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/neighbors/unsupervised.py",
+        "sklearn/neighbors/base.py",
+        "sklearn/manifold/locally_linear.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 46.630458850999986
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-13142",
+      "status": "unresolved",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/utils/testing.py",
+        "sklearn/mixture/base.py",
+        "sklearn/utils/_show_versions.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": true,
+      "wall_seconds": 92.305584721
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-13439",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/pipeline.py",
+        "sklearn/utils/_show_versions.py",
+        "sklearn/__init__.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 47.1327182
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-14983",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/model_selection/__init__.py",
+        "sklearn/utils/_show_versions.py",
+        "sklearn/utils/_pprint.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "JSONDecodeError",
+      "wall_seconds": 39.333352037
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-25570",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sklearn/compose/__init__.py",
+        "sklearn/pipeline.py",
+        "sklearn/datasets/_california_housing.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 47.33021153999999
+    },
+    {
+      "instance_id": "sympy__sympy-11400",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/functions/special/spherical_harmonics.py",
+        "sympy/integrals/manualintegrate.py",
+        "sympy/physics/vector/frame.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 46.98568420700002
+    },
+    {
+      "instance_id": "sympy__sympy-11870",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/simplify/trigsimp.py",
+        "sympy/simplify/simplify.py",
+        "sympy/algebras/quaternion.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 47.32328704400004
+    },
+    {
+      "instance_id": "sympy__sympy-11897",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/interactive/printing.py",
+        "sympy/interactive/session.py",
+        "sympy/physics/vector/printing.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "ValueError",
+      "wall_seconds": 19.000983101000003
+    },
+    {
+      "instance_id": "sympy__sympy-12236",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/interactive/session.py",
+        "sympy/core/relational.py",
+        "sympy/interactive/printing.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "ValueError",
+      "wall_seconds": 46.343290835000005
+    },
+    {
+      "instance_id": "sympy__sympy-12419",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/series/acceleration.py",
+        "sympy/assumptions/ask.py",
+        "sympy/concrete/summations.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 46.975916165
+    },
+    {
+      "instance_id": "sympy__sympy-12454",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/matrices/dense.py",
+        "sympy/matrices/sparse.py",
+        "sympy/matrices/expressions/matexpr.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 46.97710284600001
+    },
+    {
+      "instance_id": "sympy__sympy-12481",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/combinatorics/polyhedron.py",
+        "sympy/combinatorics/util.py",
+        "sympy/functions/combinatorial/numbers.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "JSONDecodeError",
+      "wall_seconds": 26.927710683000015
+    },
+    {
+      "instance_id": "sympy__sympy-13031",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/physics/quantum/pauli.py",
+        "sympy/tensor/array/__init__.py",
+        "sympy/sets/fancysets.py"
+      ],
+      "top1_file_hit": false,
+      "top3_file_hit": false,
+      "reason": "TimeoutError",
+      "wall_seconds": 47.477007885999996
+    },
+    {
+      "instance_id": "sympy__sympy-13043",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/integrals/intpoly.py",
+        "sympy/core/compatibility.py",
+        "sympy/solvers/pde.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "JSONDecodeError",
+      "wall_seconds": 37.25741122299999
+    },
+    {
+      "instance_id": "sympy__sympy-13177",
+      "status": "abstain",
+      "model_calls": 1,
+      "files_shown": [
+        "sympy/core/mod.py",
+        "sympy/assumptions/refine.py",
+        "sympy/core/exprtools.py"
+      ],
+      "top1_file_hit": true,
+      "top3_file_hit": true,
+      "reason": "TimeoutError",
+      "wall_seconds": 47.625181698999995
+    }
+  ]
+}
