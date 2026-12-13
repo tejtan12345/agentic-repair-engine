@@ -164,8 +164,8 @@ class Router:
 class GuidedRouter(Router):
     """Use numbered edits and bounded feedback from deterministic checks."""
 
-    def __init__(self, *, escalation=None, comparison_fallback=False):
-        super().__init__()
+    def __init__(self, *, escalation=None, comparison_fallback=False, **router_options):
+        super().__init__(**router_options)
         self.escalation = escalation
         self.comparison_fallback = comparison_fallback
 
@@ -176,7 +176,7 @@ class GuidedRouter(Router):
             return self.escalation.propose_rewrite(context, files)
         return self.escalation.propose_edit(context, files)
 
-    def propose_numbered(self, issue, files, feedback, attempt):
+    def propose_numbered(self, issue, files, feedback, attempt, *, context=None):
         self.calls += 1
         paths = sorted(files)
         properties = {
@@ -192,7 +192,7 @@ class GuidedRouter(Router):
                 "required": list(properties), "properties": properties,
             }}},
         }
-        numbered = {
+        numbered = context or {
             path: "\n".join(f"{i}: {line}" for i, line in enumerate(source.splitlines(), 1))
             for path, source in files.items()
         }
@@ -213,7 +213,7 @@ class GuidedRouter(Router):
             ],
             "temperature": 0 if attempt == 0 else 0.25,
             "seed": attempt,
-            "max_tokens": 256,
+            "max_tokens": self.compact_tokens,
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {"name": "numbered_edits", "strict": True, "schema": schema},
@@ -224,7 +224,7 @@ class GuidedRouter(Router):
             base.rstrip("/") + "/chat/completions", json.dumps(payload).encode(),
             {"Content-Type": "application/json", "Authorization": "Bearer " + os.getenv("MODEL_KEY", "local")},
         )
-        with urlopen(request, timeout=45) as reply:
+        with urlopen(request, timeout=self.compact_timeout) as reply:
             response = json.load(reply)["choices"][0]["message"]["content"]
         return apply_numbered_edits(files, json.loads(response))
 

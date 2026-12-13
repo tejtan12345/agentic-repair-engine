@@ -13,7 +13,7 @@ BACKTICK = re.compile(r"`([A-Za-z_]\w*)`")
 STACK = re.compile(r"File [\"']([^\"']+\.py)[\"'], line (\d+)")
 
 
-def source_context(files, issue, *, limit=3, budget=7200):
+def source_context(files, issue, *, limit=3, budget=7200, numbered=False):
     """Rank runnable source over examples using traceback, symbol and BM25 signals."""
     terms = set(SYMBOL.findall(issue) + QUALIFIED.findall(issue) + BACKTICK.findall(issue))
     terms -= {"print", "range", "len", "list", "dict", "array", "str", "int", "assert", "shape"}
@@ -64,7 +64,13 @@ def source_context(files, issue, *, limit=3, budget=7200):
         excerpt = excerpt if len(excerpt) <= size else excerpt[:size].rsplit("\n", 1)[0]
         if not excerpt:
             continue
-        selected[path] = excerpt
+        if numbered:
+            start = int(key.rsplit("#", 1)[1])
+            selected[path] = "\n".join(
+                f"{line_no}: {line}" for line_no, line in enumerate(excerpt.splitlines(), start + 1)
+            )
+        else:
+            selected[path] = excerpt
         budget -= len(excerpt)
         if len(selected) == limit:
             break
