@@ -108,3 +108,9 @@ Use tokenizer.json and onnx/model.onnx from all-MiniLM-L6-v2 revision 1110a243fd
 ## Attribution
 
 Original benchmark: https://github.com/tejtan12345/agentic-python-repair-lab at commit 4da932fe7e207f4a2ebfe14d1f2df6cdcf573860; the V2 branch documents a three-stage unmeasured selection experiment. Original measurements are archival, not new results. QuixBugs fixtures are from https://github.com/jkoppel/QuixBugs, pinned 4257f44b0ff1181dedaedee6a447e133219fcebf. The fixture data retains its original MIT notice in benchmark/QUIXBUGS_LICENSE.txt; the archived baseline results are attributed to the original project. New code is MIT licensed.
+
+## Comparison-boundary fallback
+
+With the optional stronger endpoint configured, the repository CLI can try at most six strict/inclusive comparison edits after model attempts fail. Enable this with the comparison-fallback flag. Every candidate must pass the usual public and independent regression suites. The benchmark additionally evaluates untouched held-out cases.
+
+The recorded Linux/Docker run repaired all three scoped algorithms in seven model calls. The 1.5B model repaired bitcount, the 7B model repaired GCD, and the deterministic fallback repaired quicksort by preserving duplicate pivot values. Quicksort's 7B request timed out. Median decision and total benchmark times were 42.92 s and 44.86 s respectively, and quicksort took 68.95 s including the reproduction and holdout checks. These results cover three curated correctness fixtures. [Live benchmark and artifact](https://github.com/tejtan12345/agentic-repair-engine/actions/runs/49046963915)

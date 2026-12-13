@@ -97,4 +97,23 @@ class Tests(unittest.TestCase):
         self.assertEqual(result["status"], "verified")
         self.assertEqual(result["trace"][-1]["stage"], "comparison_fallback")
 
+    def test_comparison_fallback_precedes_expensive_retry(self):
+        class Guided:
+            comparison_fallback = True
+            escalation = object()
+            def __init__(self):
+                self.calls = 0
+            def propose_edit(self, issue, files):
+                self.calls += 1
+                raise ValueError("invalid first proposal")
+            def propose_numbered(self, issue, files, feedback, attempt):
+                raise AssertionError("fallback should precede the second model call")
+
+        model = Guided()
+        files = {"a.py": "def f(x):\n    return x < 0\n"}
+        result = repair(files, "include zero", lambda f: ("<=" in f["a.py"], True), model)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(model.calls, 1)
+        self.assertEqual(result["trace"][-1]["stage"], "comparison_fallback")
+
 if __name__=="__main__": unittest.main()

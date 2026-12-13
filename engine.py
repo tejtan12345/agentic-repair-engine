@@ -383,6 +383,12 @@ def repair(files, issue, verify, router, samples=3, embed=None):
     if callable(guided) and evidence:
         feedback = None
         for attempt in range(samples):
+            if attempt == 1 and getattr(router, "comparison_fallback", False):
+                for mutation in comparison_candidates(evidence):
+                    accepted = evaluate(mutation)
+                    trace[-1]["stage"] = "comparison_fallback"
+                    if accepted:
+                        return result(accepted[2])
             try:
                 first_edit = getattr(router, "propose_edit", None)
                 if attempt == 0 and callable(first_edit):
@@ -418,7 +424,7 @@ def repair(files, issue, verify, router, samples=3, embed=None):
                 for line in unified_diff(evidence[path].splitlines(), replacement.splitlines(),
                                          fromfile=path, tofile=path, n=1, lineterm="")
             )[:900]
-        if getattr(router, "comparison_fallback", False):
+        if samples == 1 and getattr(router, "comparison_fallback", False):
             for candidate in comparison_candidates(evidence):
                 accepted = evaluate(candidate)
                 trace[-1]["stage"] = "comparison_fallback"
