@@ -44,11 +44,13 @@ def retrieve(files, query, k=8, embed=None):
     return lexical[:k]
 
 class Router:
-    def __init__(self, *, patch_url=None, patch_model=None, rewrite=False):
+    def __init__(self, *, patch_url=None, patch_model=None, rewrite=False, compact_timeout=45, compact_tokens=256):
         self.calls = 0
         self.patch_url = patch_url
         self.patch_model = patch_model
         self.rewrite = rewrite
+        self.compact_timeout = compact_timeout
+        self.compact_tokens = compact_tokens
     def propose_edit(self, issue, files, *, context=None):
         """Try a small source edit and combine diagnosis with the first repair call."""
         self.calls += 1
@@ -86,7 +88,7 @@ class Router:
                 {"role": "user", "content": json.dumps({"issue": issue, "files": files if context is None else context})},
             ],
             "temperature": 0,
-            "max_tokens": 256,
+            "max_tokens": self.compact_tokens,
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {"name": "source_edits", "strict": True, "schema": edit_schema},
@@ -96,7 +98,7 @@ class Router:
             base.rstrip("/") + "/chat/completions", json.dumps(data).encode(),
             {"Content-Type": "application/json", "Authorization": "Bearer " + os.getenv("MODEL_KEY", "local")},
         )
-        with urlopen(req, timeout=45) as reply:
+        with urlopen(req, timeout=self.compact_timeout) as reply:
             response = json.load(reply)["choices"][0]["message"]["content"]
         return apply_edits(files, json.loads(response))
 

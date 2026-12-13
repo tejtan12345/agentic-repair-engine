@@ -10,6 +10,7 @@ from time import perf_counter
 
 from ci_repair import review_diff
 from engine import Router, retrieve, validate
+from repo_context import source_context
 
 
 def fetch_repo(repo, base, root):
@@ -23,13 +24,15 @@ def fetch_repo(repo, base, root):
         raise ValueError("base commit mismatch")
 
 
-def collect(root):
+def collect(root, improved=False):
     files = {}
     for p in root.rglob("*.py"):
         path = p.relative_to(root)
         if p.is_symlink() or any(x in {"test", "tests", "testing", "examples", ".github"} for x in path.parts):
             continue
-        if path.name.startswith("test_") or path.name.endswith("_test.py") or p.stat().st_size > 50_000:
+        if improved and any(part in {"doc", "docs", "tutorials", "gallery", "asv_bench", "benchmarks", "tools"} for part in path.parts):
+            continue
+        if path.name.startswith("test_") or path.name.endswith("_test.py") or p.stat().st_size > (300_000 if improved else 50_000):
             continue
         try:
             files[path.as_posix()] = p.read_text(encoding="utf-8")
@@ -94,6 +97,7 @@ def score_prediction(prediction, output, instance):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--improved", action="store_true")
     parser.add_argument("--shard", type=int, required=True)
     parser.add_argument("--shards", type=int, default=10)
     parser.add_argument("--output", type=Path, required=True)
@@ -112,13 +116,13 @@ def main():
         if row["repo"] != pinned["repo"] or row["base_commit"] != pinned["base_commit"] or hashlib.sha256(issue.encode()).hexdigest() != pinned["issue_sha256"]:
             raise SystemExit(f"Task metadata mismatch for {instance}")
         record = {"instance_id": instance, "status": "abstain", "model_calls": 0}
-        router = Router()
+        router = Router(compact_timeout=170, compact_tokens=480) if args.improved else Router()
         try:
             with tempfile.TemporaryDirectory() as directory:
                 checkout = Path(directory)
                 fetch_repo(row["repo"], row["base_commit"], checkout)
-                files = collect(checkout)
-                context = prepare_context(files, issue)
+                files = collect(checkout, args.improved)
+                context = source_context(files, issue) if args.improved else prepare_context(files, issue)
                 record["files_shown"] = list(context)
                 expected = {line[6:] for line in row["patch"].splitlines() if line.startswith("+++ b/")}
                 record["top1_file_hit"] = bool(expected & set(list(context)[:1]))
@@ -130,7 +134,7 @@ def main():
                     if diff:
                         prediction = args.output / f"{instance}.prediction.jsonl"
                         prediction.write_text(json.dumps({
-                            "instance_id": instance, "model_name_or_path": "repair-engine-1.5b",
+                            "instance_id": instance, "model_name_or_path": "repair-engine-7b-symbol" if args.improved else "repair-engine-1.5b",
                             "model_patch": diff,
                         }) + "\n", encoding="utf-8")
                         record["status"] = score_prediction(prediction.resolve(), args.output, instance)
@@ -140,6 +144,8 @@ def main():
             record.update(status="setup_error", reason=type(exc).__name__)
         except Exception as exc:
             record["reason"] = type(exc).__name__
+            if isinstance(exc, (ValueError, SyntaxError)):
+                record["detail"] = str(exc)[:150]
         record["model_calls"] = router.calls
         record["wall_seconds"] = perf_counter() - start
         records.append(record)
