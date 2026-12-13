@@ -481,7 +481,7 @@ def container_test(files, test_source, image="python:3.12-slim", *, diagnostic=N
         (root/"_repair_verify.py").write_text(test_source,encoding="utf-8")
         import uuid
         name="repair-"+uuid.uuid4().hex
-        cmd=["docker","run","--name",name,"--rm","--network","none","--read-only","--cap-drop","ALL","--security-opt","no-new-privileges","--pids-limit","64","--memory","256m","--cpus","1","--user","65534:65534","--mount",f"type=bind,source={root},target=/src,readonly","-w","/src",image,"python","-B","_repair_verify.py"]
+        cmd=["docker","run","--name",name,"--rm","--network","none","--read-only","--tmpfs","/tmp:rw,noexec,nosuid,nodev,size=16m","--cap-drop","ALL","--security-opt","no-new-privileges","--pids-limit","64","--memory","256m","--cpus","1","--user","65534:65534","--mount",f"type=bind,source={root},target=/src,readonly","-w","/src",image,"python","-B","_repair_verify.py"]
         try:
             completed = subprocess.run(cmd, timeout=30, capture_output=True)
             if diagnostic is not None:
