@@ -4,7 +4,7 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
-from engine import GuidedRouter, repair, container_test
+from engine import GuidedRouter, Router, repair, container_test
 from embeddings import onnx_embedder
 
 def snapshot(path):
@@ -39,6 +39,7 @@ def main():
     p.add_argument("--public",required=True,help="Operator-authored public regression script")
     p.add_argument("--adversarial",required=True,help="Independent regression script")
     p.add_argument("--output",required=True); p.add_argument("--samples",type=int,default=3)
+    p.add_argument("--guided", action="store_true", help="Try numbered edits after the compact attempt")
     p.add_argument("--embeddings"); p.add_argument("--image",default="python:3.12-slim")
     args=p.parse_args()
     if not shutil.which("docker"): raise SystemExit("Docker required; refusing to execute on host")
@@ -47,7 +48,7 @@ def main():
     public=Path(args.public).read_text(encoding="utf-8")
     adversarial=Path(args.adversarial).read_text(encoding="utf-8")
     if public==adversarial: raise SystemExit("Independent test must differ from public test")
-    router=GuidedRouter()
+    router=GuidedRouter() if args.guided else Router()
     result=run(files,reference,Path(args.issue).read_text(encoding="utf-8"),public,adversarial,router,
                runner=lambda f,t:container_test(f,t,args.image),embed=onnx_embedder(args.embeddings) if args.embeddings else None,samples=args.samples)
     result.update({"base_commit":commit,"reference_commit":reference_commit,"model_calls":router.calls})

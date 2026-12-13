@@ -20,6 +20,12 @@ flowchart LR
 
 A live Qwen2.5-Coder-1.5B GGUF run on three QuixBugs fixtures produced **one statically valid proposal in three model calls**. The JSON Schema variant took **7.67 seconds median** for generation plus static checks. The earlier JSON-object variant took **8.55 seconds median** with the same valid-proposal count. Each is a single three-case run, and neither measures end-to-end repair latency or verified accuracy. Docker was unavailable for this run. See [the schema trace](benchmark/compact-live.json) and [the JSON-object trace](benchmark/compact-json-object-live.json). With a compatible model endpoint running, use `python benchmark_compact.py` to reproduce the generation measurement.
 
+## Numbered retry experiment
+
+Pass `--guided` to the repository CLI to try the existing compact edit first, then use the rest of the candidate budget for feedback-driven numbered edits. The model receives the prior edit and a public-failure or validation category. Independent test details stay in the verifier. The default CLI retains the compact and full-file fallback pipeline.
+
+The first matched run tested numbered edits from attempt one. On bitcount, GCD and quicksort, the compact control repaired 1/3 with 7 calls and the numbered-only arm repaired 0/3 with 9 calls. Both used the same Qwen model, Linux runner, fixtures, Docker tests, and three-call cap per bug. [Matched run](https://github.com/tejtan12345/agentic-repair-engine/actions/runs/49042676197)
+
 ## Architecture
 
 ```mermaid

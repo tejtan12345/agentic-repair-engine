@@ -301,7 +301,11 @@ def repair(files, issue, verify, router, samples=3, embed=None):
         feedback = None
         for attempt in range(samples):
             try:
-                candidate = guided(issue, evidence, feedback, attempt)
+                first_edit = getattr(router, "propose_edit", None)
+                if attempt == 0 and callable(first_edit):
+                    candidate = first_edit(issue, evidence)
+                else:
+                    candidate = guided(issue, evidence, feedback, attempt)
             except (ValueError, SyntaxError) as exc:
                 feedback = {"reason": str(exc) if type(exc) is ValueError else "invalid structured output"}
                 trace.append({"stage": "numbered", "rejected": type(exc).__name__})
