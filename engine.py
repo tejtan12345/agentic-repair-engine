@@ -44,13 +44,15 @@ def retrieve(files, query, k=8, embed=None):
     return lexical[:k]
 
 class Router:
-    def __init__(self):
+    def __init__(self, *, patch_url=None, patch_model=None):
         self.calls = 0
+        self.patch_url = patch_url
+        self.patch_model = patch_model
     def propose_edit(self, issue, files):
         """Try a small source edit and combine diagnosis with the first repair call."""
         self.calls += 1
-        base = os.getenv("PATCH_MODEL_URL", os.getenv("MODEL_URL", "http://127.0.0.1:8080/v1"))
-        model = os.getenv("PATCH_MODEL", os.getenv("MODEL_NAME", "local"))
+        base = self.patch_url or os.getenv("PATCH_MODEL_URL", os.getenv("MODEL_URL", "http://127.0.0.1:8080/v1"))
+        model = self.patch_model or os.getenv("PATCH_MODEL", os.getenv("MODEL_NAME", "local"))
         instruction = (
             'Return an object with "edits", an array of up to five objects with '
             '"path", "old" and "new" strings. Fix the ordinary Python correctness bug '
@@ -116,6 +118,15 @@ class Router:
 
 class GuidedRouter(Router):
     """Use numbered edits and bounded feedback from deterministic checks."""
+
+    def __init__(self, *, escalation=None):
+        super().__init__()
+        self.escalation = escalation
+
+    def propose_escalation(self, issue, files, feedback):
+        self.calls += 1
+        context = issue + "\nPrevious candidate feedback: " + json.dumps(feedback)
+        return self.escalation.propose_edit(context, files)
 
     def propose_numbered(self, issue, files, feedback, attempt):
         self.calls += 1
@@ -304,6 +315,8 @@ def repair(files, issue, verify, router, samples=3, embed=None):
                 first_edit = getattr(router, "propose_edit", None)
                 if attempt == 0 and callable(first_edit):
                     candidate = first_edit(issue, evidence)
+                elif attempt == samples - 1 and getattr(router, "escalation", None) is not None:
+                    candidate = router.propose_escalation(issue, evidence, feedback)
                 else:
                     candidate = guided(issue, evidence, feedback, attempt)
             except (ValueError, SyntaxError) as exc:
