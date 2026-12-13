@@ -31,3 +31,32 @@ class Integration(unittest.TestCase):
         self.assertEqual(result["status"],"verified")
         self.assertEqual(len(result["patch"]),2)
         self.assertEqual(result["baseline"],{"reference_public":True,"reference_adversarial":True,"buggy_public":False,"buggy_adversarial":False})
+
+    def test_quicksort_comparison_fallback_on_all_suites(self):
+        import json
+        from pathlib import Path
+        from benchmark_live import ORACLES, script
+        from engine import repair
+
+        class NoModelProposal:
+            comparison_fallback = True
+            def propose_numbered(self, issue, files, feedback, attempt):
+                raise ValueError("simulated model abstention")
+
+        name = "quicksort"
+        fixtures = json.loads((Path(__file__).resolve().parents[1] / "benchmark/fixtures.json").read_text())
+        fixture = next(row for row in fixtures if row["name"] == name)
+        files = {"target.py": fixture["source"]}
+        public = script(name, fixture["public"])
+        independent = script(name, ORACLES[name])
+
+        def verify(candidate):
+            passes_public = container_test(candidate, public)
+            return passes_public, passes_public and container_test(candidate, independent)
+
+        self.assertFalse(container_test(files, public))
+        result = repair(files, name, verify, NoModelProposal(), samples=1)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["trace"][-1]["stage"], "comparison_fallback")
+        self.assertTrue(container_test(result["patch"], script(name, fixture["holdout"])))
+        print("QUICKSORT_VERIFIED", len(fixture["public"]), len(ORACLES[name]), len(fixture["holdout"]))
