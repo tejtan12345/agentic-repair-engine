@@ -32,6 +32,14 @@ jobs:
           REPAIR_DOCKER_TEST: '1'
       - run: python benchmark_controlled.py replay
       - run: python benchmark_compact_replay.py
+      - run: python benchmark_traps.py
+      - run: python demo_ci_repair.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guardrail-and-review-evidence
+          path: |
+            benchmark/traps-15.json
+            ci-demo-review.md
   service:
     runs-on: ubuntu-latest
     services:

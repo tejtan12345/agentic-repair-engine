@@ -130,3 +130,24 @@ python repo_repair.py --repo BUGGY --reference REFERENCE --issue issue.txt --ci-
 Supply clean source and independently reviewed reference checkouts, a short issue description, and distinct trusted regression scripts. The log provides tracked source paths, lines and function names. Only those extracted locations and the operator's issue text supplement the model's source context. Missing traceback evidence returns an abstention. A verified review report includes the patch, unified diff, commit IDs and reproduction checks. The operator can review the result locally and use prepare_review.py to prepare a branch.
 
 The isolated integration demo captures a real Pytest failure on a small invoice repository, replays it through the repair workflow, and runs public and independent assertions in Docker. The demo uses a scripted proposal to isolate the CI integration from model variability. The live model benchmark is tracked separately.
+
+## Review workflow and guardrails
+
+```mermaid
+flowchart LR
+    A[Pytest failure] --> B[Traceback and reproduction]
+    B --> C[AST import graph and BM25 or FAISS]
+    C --> D[1.5B compact multi-file edits]
+    D --> E[Compile and public example checks]
+    E --> F[Docker public and independent tests]
+    F -->|Verified| G[Markdown review and candidate diff]
+    F -->|Retry budget remains| H[Comparison edits and 7B escalation]
+    H --> E
+    F -->|No verified candidate| I[Abstain]
+```
+
+Run **python demo_ci_repair.py** with Docker for a scripted, verified review report. Add **--live** with MODEL_URL configured to generate the patch live. ESCALATION_MODEL_URL optionally enables a stronger final model. Both models support structured multi-hunk patches across localized files using the compact edit protocol. The whole-module rewrite experiment is optional and limited to one file.
+
+The static hardcoding check matches newly added input-equality branches returning literal answers from simple public assertions. More complex test overfitting can evade this heuristic, so independent tests remain the acceptance gate. Run **python benchmark_traps.py** for five cases in each of three guardrail categories. [Synthetic fallback raw results](benchmark/synthetic-1000.json).
+
+Resume wording supported by earlier evidence: built a Python CI repair assistant with traceback localization, bounded model escalation, and isolated regression verification. Repaired three scoped algorithm bugs in five model calls. The 68.95 s to 13.58 s improvement refers to quicksort alone. The 1,000-case synthetic run measured only deterministic comparison fallback.

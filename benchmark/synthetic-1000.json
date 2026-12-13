@@ -1,0 +1,48 @@
+{
+  "seed": 1212,
+  "scope": "Deterministic comparison fallback only. Five synthetic template families, 200 instances per family. No model calls, Docker overhead or external source execution.",
+  "totals": {
+    "verified": 600,
+    "abstained": 400,
+    "incorrect_accept": 0,
+    "cases": 1000,
+    "candidates_checked": 600
+  },
+  "by_family": {
+    "upper_boundary": {
+      "verified": 200,
+      "abstained": 0,
+      "incorrect_accept": 0,
+      "cases": 200,
+      "candidates_checked": 200
+    },
+    "lower_boundary": {
+      "verified": 200,
+      "abstained": 0,
+      "incorrect_accept": 0,
+      "cases": 200,
+      "candidates_checked": 200
+    },
+    "strict_boundary": {
+      "verified": 200,
+      "abstained": 0,
+      "incorrect_accept": 0,
+      "cases": 200,
+      "candidates_checked": 200
+    },
+    "arithmetic": {
+      "verified": 0,
+      "abstained": 200,
+      "incorrect_accept": 0,
+      "cases": 200
+    },
+    "indexing": {
+      "verified": 0,
+      "abstained": 200,
+      "incorrect_accept": 0,
+      "cases": 200
+    }
+  },
+  "median_candidate_and_check_ms": 0.043199994252063334,
+  "p95_candidate_and_check_ms": 0.04719999560620636
+}

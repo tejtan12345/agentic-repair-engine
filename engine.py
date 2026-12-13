@@ -270,7 +270,7 @@ def validate(files, patch):
             raise ValueError("unapproved path or content")
         if any(part in ("tests","test",".github") for part in Path(path).parts) or Path(path).name.startswith("test_") or Path(path).name.endswith("_test.py") or ".." in Path(path).parts or Path(path).is_absolute() or path in ("_repair_verify.py","conftest.py"):
             raise ValueError("protected path")
-        ast.parse(replacement)
+        compile(replacement, path, "exec", dont_inherit=True)
         result[path] = replacement
     if result == files: raise ValueError("no change")
     return result
@@ -335,11 +335,13 @@ def comparison_candidates(files, limit=6):
     return islice(candidates(), limit)
 
 
-def repair(files, issue, verify, router, samples=3, embed=None):
+def repair(files, issue, verify, router, samples=3, embed=None, patch_policy=None):
     """verify returns (public pass, independent adversarial pass); unknown means false."""
     started=perf_counter()
     if not 1 <= samples <= 8: raise ValueError("sample count")
-    evidence = {p: files[p] for p in retrieve(files, issue, embed=embed)}
+    from patch_checks import related_files
+    ranked = retrieve(files, issue, k=min(24, len(files)), embed=embed)
+    evidence = {p: files[p] for p in related_files(files, ranked)}
     trace = []
     checked = set()
 
@@ -362,6 +364,9 @@ def repair(files, issue, verify, router, samples=3, embed=None):
                 trace.append({"duplicate": True})
                 return None
             checked.add(key)
+            if patch_policy and not patch_policy(patch):
+                trace.append({"rejected": "public_example_hardcoding"})
+                return None
             public, adversarial = verify(updated)
             trace.append({"public": bool(public), "adversarial": bool(adversarial), "proposal": patch})
             if public and adversarial:

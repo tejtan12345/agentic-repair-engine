@@ -29,7 +29,17 @@ def run(files,reference,issue,public,adversarial,router,runner=container_test,em
     def verify(candidate):
         public_ok = runner(candidate, public)
         return public_ok, public_ok and runner(candidate, adversarial)
-    result=repair(files,issue,verify,router,samples,embed)
+    from patch_checks import public_examples, suspicious_branches
+    try:
+        examples = public_examples(public)
+    except SyntaxError:
+        examples = set()
+
+    def patch_policy(patch):
+        # Independent test inputs are never used for model feedback or static matching.
+        return not any(suspicious_branches(files[path], body, examples) for path, body in patch.items())
+
+    result=repair(files,issue,verify,router,samples,embed,patch_policy=patch_policy)
     return {**result,"baseline":checks}
 
 def main():
