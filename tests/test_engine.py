@@ -87,4 +87,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(model.feedback[1]["reason"], "candidate failed the public regression examples")
         self.assertIn("+x=2", model.feedback[1]["previous_edit"])
 
+    def test_comparison_fallback_uses_verifier_and_preserves_budget(self):
+        class Guided:
+            comparison_fallback = True
+            def propose_numbered(self, issue, files, feedback, attempt):
+                raise ValueError("no valid edit")
+        files = {"a.py": "def f(x):\n    return x < 0\n"}
+        result = repair(files, "include zero", lambda f: ("<=" in f["a.py"], True), Guided(), samples=1)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["trace"][-1]["stage"], "comparison_fallback")
+
 if __name__=="__main__": unittest.main()

@@ -162,9 +162,10 @@ class Router:
 class GuidedRouter(Router):
     """Use numbered edits and bounded feedback from deterministic checks."""
 
-    def __init__(self, *, escalation=None):
+    def __init__(self, *, escalation=None, comparison_fallback=False):
         super().__init__()
         self.escalation = escalation
+        self.comparison_fallback = comparison_fallback
 
     def propose_escalation(self, issue, files, feedback):
         self.calls += 1
@@ -308,6 +309,32 @@ def apply_edits(files, response):
     return patch
 
 
+def comparison_candidates(files, limit=6):
+    """Propose bounded strict/inclusive comparison flips for correctness bugs."""
+    from io import StringIO
+    from itertools import islice
+    from tokenize import OP, TokenError, generate_tokens
+
+    alternatives = {"<": "<=", ">": ">=", "<=": "<", ">=": ">"}
+    def candidates():
+        for path, source in files.items():
+            lines = source.splitlines(keepends=True)
+            try:
+                for token in generate_tokens(StringIO(source).readline):
+                    if token.type != OP or token.string not in alternatives:
+                        continue
+                    row, start = token.start
+                    _, end = token.end
+                    changed = lines.copy()
+                    line = lines[row - 1]
+                    changed[row - 1] = line[:start] + alternatives[token.string] + line[end:]
+                    yield {path: "".join(changed)}
+            except (TokenError, IndentationError):
+                continue
+
+    return islice(candidates(), limit)
+
+
 def repair(files, issue, verify, router, samples=3, embed=None):
     """verify returns (public pass, independent adversarial pass); unknown means false."""
     started=perf_counter()
@@ -391,6 +418,12 @@ def repair(files, issue, verify, router, samples=3, embed=None):
                 for line in unified_diff(evidence[path].splitlines(), replacement.splitlines(),
                                          fromfile=path, tofile=path, n=1, lineterm="")
             )[:900]
+        if getattr(router, "comparison_fallback", False):
+            for candidate in comparison_candidates(evidence):
+                accepted = evaluate(candidate)
+                trace[-1]["stage"] = "comparison_fallback"
+                if accepted:
+                    return result(accepted[2])
         return result()
 
     compact = getattr(router, "propose_edit", None)
